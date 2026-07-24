@@ -1,0 +1,48 @@
+<resources>
+    <string name="app_name">Vector Master</string>
+
+    <!-- Start Screen -->
+    <string name="title_vectors_addition_subtraction">Vectors Addition &amp; Subtraction</string>
+    <string name="subtitle_learn_by_visualizing">Learn by visualizing</string>
+    <string name="btn_start_now">Start Now</string>
+    <string name="timer_auto_starting">Auto-starting in %1$d...</string>
+
+    <!-- Drawing Screen -->
+    <string name="instr_draw_vectors">Draw two vectors from the center point</string>
+    <string name="instr_draw_second">Now draw the second vector</string>
+    <string name="instr_both_drawn">Both vectors drawn! Click Next.</string>
+    <string name="btn_next_addition">Next: Addition</string>
+
+    <!-- Addition Screen -->
+    <string name="title_vector_addition">Vector Addition</string>
+    <string name="formula_addition">Formula: R = (x1 + x2, y1 + y2)</string>
+    <string name="btn_next_subtraction">Next: Subtraction</string>
+    <string name="result_addition_format">Result: (%.1f + %.1f, %.1f + %.1f) = (%.1f, %.1f)\nLength: %.2f</string>
+
+    <!-- Subtraction Screen -->
+    <string name="title_vector_subtraction">Vector Subtraction</string>
+    <string name="formula_subtraction">Formula: D = (x1 - x2, y1 - y2)</string>
+    <string name="btn_next_summary">Next: Summary</string>
+    <string name="result_subtraction_format">Result: (%.1f - %.1f, %.1f - %.1f) = (%.1f, %.1f)\nLength: %.2f</string>
+
+    <!-- Summary Screen -->
+    <string name="title_summary_overview">Summary Overview</string>
+    <string name="legend_v1_v2">Blue: Vector 1 | Red: Vector 2</string>
+    <string name="legend_results">Green: Addition | Magenta: Subtraction</string>
+    <string name="btn_save_to_database">Save to Database</string>
+    <string name="btn_restart">Restart Exercise</string>
+    <string name="btn_view_history">View History</string>
+    <string name="msg_records_saved">Records saved successfully!</string>
+    <string name="msg_please_wait">Please wait...</string>
+
+    <!-- History Screen -->
+    <string name="title_saved_calculations">Saved Calculations</string>
+    <string name="msg_no_records">No records yet</string>
+    <string name="history_v1_v2">V1:(%.1f, %.1f) V2:(%.1f, %.1f)</string>
+    <string name="history_result">Result: (%.1f, %.1f)</string>
+    <string name="history_length">Length: %.2f</string>
+
+    <!-- Helper Lines Switches -->
+    <string name="switch_projections">Projections</string>
+    <string name="switch_construction">Construction</string>
+</resources>

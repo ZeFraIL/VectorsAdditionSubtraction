@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/startFragment">
+
+    <fragment
+        android:id="@+id/startFragment"
+        android:name="zeev.fraiman.vectorsadditionsubtraction.StartFragment"
+        android:label="Start"
+        tools:layout="@layout/fragment_start">
+        <action
+            android:id="@+id/action_start_to_drawing"
+            app:destination="@id/drawingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/drawingFragment"
+        android:name="zeev.fraiman.vectorsadditionsubtraction.DrawingFragment"
+        android:label="Drawing"
+        tools:layout="@layout/fragment_drawing">
+        <action
+            android:id="@+id/action_drawing_to_addition"
+            app:destination="@id/additionFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/additionFragment"
+        android:name="zeev.fraiman.vectorsadditionsubtraction.AdditionFragment"
+        android:label="Addition"
+        tools:layout="@layout/fragment_addition">
+        <action
+            android:id="@+id/action_addition_to_subtraction"
+            app:destination="@id/subtractionFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/subtractionFragment"
+        android:name="zeev.fraiman.vectorsadditionsubtraction.SubtractionFragment"
+        android:label="Subtraction"
+        tools:layout="@layout/fragment_subtraction">
+        <action
+            android:id="@+id/action_subtraction_to_summary"
+            app:destination="@id/summaryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/summaryFragment"
+        android:name="zeev.fraiman.vectorsadditionsubtraction.SummaryFragment"
+        android:label="Summary"
+        tools:layout="@layout/fragment_summary">
+        <action
+            android:id="@+id/action_summary_to_history"
+            app:destination="@id/historyFragment" />
+        <action
+            android:id="@+id/action_summary_to_drawing"
+            app:destination="@id/drawingFragment"
+            app:popUpTo="@id/drawingFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="zeev.fraiman.vectorsadditionsubtraction.HistoryFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_history" />
+
+</navigation>
