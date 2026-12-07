@@ -1,17 +1,17 @@
 # StartFragment
 
 ## Description
-`StartFragment` is the first screen of the application. It serves as a splash screen that displays the application title and a countdown timer. After 7 seconds, it automatically navigates the user to the drawing screen. It also provides a "Start Now" button for immediate navigation.
+`StartFragment` is the landing hub inside `MainActivity`. It presents an EdTech gradient hero card, color-coded vector concept badges (`v₁`, `v₂`, `R (+)`, `D (−)`), a primary **Start Now** button to begin the 4-step lesson, a tonal **Practice Mode** button to launch `PracticeFragment`, and a 7-second auto-start countdown pill.
 
 ## Methods
 ### `onCreateView(LayoutInflater, ViewGroup, Bundle)`
-- **Description**: Inflates the `fragment_start.xml` layout and returns the root view.
+- **Description**: Inflates `fragment_start.xml`.
 
 ### `onViewCreated(View, Bundle)`
-- **Description**: Sets up the UI components, including the "Start Now" button click listener and the `CountDownTimer` for automatic navigation.
+- **Description**: Binds **Start Now** (`action_start_to_drawing`) and **Practice Mode** (`action_start_to_practice`) buttons and starts the 7-second `CountDownTimer` that auto-navigates to `DrawingFragment`.
 
-### `navigateToDrawing()`
-- **Description**: Cancels the timer and uses the `NavController` to transition to the `DrawingFragment`.
+### `navigateTo(int)`
+- **Description**: Cancels the countdown timer and safely navigates to the selected destination if the fragment is attached.
 
 ### `onDestroyView()`
-- **Description**: Ensures the timer is cancelled when the view is destroyed to prevent memory leaks or navigation attempts from a detached fragment.
+- **Description**: Cancels the countdown timer to prevent leaks or navigation after view destruction.

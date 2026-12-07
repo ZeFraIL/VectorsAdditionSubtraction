@@ -1,8 +1,8 @@
 # MainActivity
 
 ## الوصف
-`MainActivity` هي نقطة الدخول للتطبيق. ترث هذه الفئة من `AppCompatActivity` وتعمل كمضيف رئيسي لإطار عمل التنقل (Navigation Component). تقوم بتهيئة `NavHostFragment` الذي يدير عرض الفتحات (Fragments) المختلفة التي تمثل خطوات تمارين المتجهات.
+`MainActivity` هي شاشة العمل الرئيسية للتطبيق ويتم فتحها من `LanguageActivity`. ترث من `AppCompatActivity` وتستضيف `NavHostFragment` الخاص بـ Navigation Component لإدارة التنقل بين شاشات التمرين (`StartFragment`, `DrawingFragment`, `AdditionFragment`, `SubtractionFragment`, `SummaryFragment`, `HistoryFragment`).
 
-## الأساليب (Methods)
+## الدوال
 ### `onCreate(Bundle savedInstanceState)`
-- **الوصف**: تهيئ النشاط، وتعد إعدادات العرض "من الحافة إلى الحافة" (edge-to-edge)، وتضبط عرض المحتوى حسب ملف `activity_main.xml`. كما تعالج هوامش النافذة لضمان ظهور واجهة المستخدم بشكل صحيح مع أشرطة النظام.
+- **الوصف**: تطبق اللغة المحفوظة عبر `LanguageManager.applySavedLanguage(this)`، وتفعل عرض Edge-to-Edge، وتضبط الواجهة `activity_main.xml` بخلفية EdTech مع معالجة هوامش أشرطة النظام (`WindowInsetsCompat`).

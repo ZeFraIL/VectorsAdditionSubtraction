@@ -45,4 +45,94 @@
     <!-- Helper Lines Switches -->
     <string name="switch_projections">Projections</string>
     <string name="switch_construction">Construction</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_logo_desc">Application Logo</string>
+
+    <!-- Language Selection Screen -->
+    <string name="title_select_language">Select Interface Language</string>
+    <string name="subtitle_select_language">Choose your preferred language</string>
+    <string name="timer_language_remaining">Continuing in %1$d s…</string>
+    <string name="btn_continue">Continue</string>
+
+    <!-- Language Names -->
+    <string name="lang_english" translatable="false">English</string>
+    <string name="lang_russian" translatable="false">Русский</string>
+    <string name="lang_ukrainian" translatable="false">Українська</string>
+    <string name="lang_polish" translatable="false">Polski</string>
+    <string name="lang_czech" translatable="false">Čeština</string>
+    <string name="lang_hebrew" translatable="false">עברית</string>
+
+    <!-- Interactive Canvas & Manual Input -->
+    <string name="btn_reset_vectors">Reset</string>
+    <string name="btn_manual_input">Coordinates</string>
+    <string name="switch_snap_grid">Snap to grid</string>
+    <string name="dialog_manual_title">Enter Vector Coordinates</string>
+    <string name="label_vector_1">Vector 1 (Blue)</string>
+    <string name="label_vector_2">Vector 2 (Red)</string>
+    <string name="btn_apply">Apply</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="err_invalid_number">Please enter valid numbers</string>
+    <string name="err_zero_vector">Vector cannot be (0, 0)</string>
+    <string name="hint_drag_vectors">Drag v₁ or v₂ tips to explore live</string>
+    <string name="label_grid_step">Grid: %1$s</string>
+
+    <!-- Vector Analytics & Polar Form -->
+    <string name="btn_vector_analytics">Analytics</string>
+    <string name="title_vector_analytics">Vector Analytics</string>
+    <string name="analytics_section_relation">Angle &amp; Relation</string>
+    <string name="analytics_section_products">Products &amp; Projection</string>
+    <string name="analytics_section_polar">Polar Form &amp; Unit Vectors</string>
+    <string name="label_angle_between">Angle θ</string>
+    <string name="label_dot_product">Dot product (v₁·v₂)</string>
+    <string name="label_parallelogram_area">Parallelogram area |v₁×v₂|</string>
+    <string name="label_scalar_projection">Projection of v₁ on v₂</string>
+    <string name="relation_orthogonal">Orthogonal (⊥)</string>
+    <string name="relation_collinear_same">Collinear (same)</string>
+    <string name="relation_collinear_opposite">Collinear (opposite)</string>
+    <string name="relation_acute">Acute angle</string>
+    <string name="relation_obtuse">Obtuse angle</string>
+    <string name="angle_deg_rad_format">%1$.1f° (%2$.2f rad)</string>
+    <string name="analytics_chip_summary">θ = %1$.1f°  •  v₁·v₂ = %2$.1f</string>
+    <string name="polar_result_line">Angle: %1$.1f° (%2$.2f rad)  •  θ = %3$.1f°</string>
+    <string name="btn_close">Close</string>
+
+    <!-- History 2.0 & Sharing -->
+    <string name="btn_share_chart">Share</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="btn_clear_all">Clear all</string>
+    <string name="filter_all">All</string>
+    <string name="filter_addition">Addition</string>
+    <string name="filter_subtraction">Subtraction</string>
+    <string name="history_count_format">%1$d saved</string>
+    <string name="msg_record_deleted">Calculation deleted</string>
+    <string name="btn_undo">Undo</string>
+    <string name="dialog_clear_history_title">Clear all history?</string>
+    <string name="dialog_clear_history_message">All saved vector calculations will be permanently removed.</string>
+    <string name="msg_history_cleared">History cleared</string>
+    <string name="hint_history_actions">Tap to open on canvas • Swipe to delete</string>
+    <string name="share_chooser_title">Share Vector Calculation</string>
+    <string name="export_chooser_title">Export History (CSV)</string>
+    <string name="err_share_failed">Could not prepare file for sharing</string>
+    <string name="cd_share_record">Share record</string>
+    <string name="cd_delete_record">Delete record</string>
+
+    <!-- Practice / Quiz Mode -->
+    <string name="btn_practice_mode">Practice Mode</string>
+    <string name="title_practice_mode">Vector Practice</string>
+    <string name="diff_easy">Easy</string>
+    <string name="diff_medium">Medium</string>
+    <string name="diff_hard">Hard</string>
+    <string name="practice_prompt_format">Find %1$s</string>
+    <string name="practice_given_format">v₁ = (%1$d, %2$d)  •  v₂ = (%3$d, %4$d)</string>
+    <string name="practice_hint_draw_or_type">Draw your answer on the grid or enter (x, y)</string>
+    <string name="btn_check_answer">Check Answer</string>
+    <string name="btn_next_task">Next Task</string>
+    <string name="btn_hint">Hint</string>
+    <string name="practice_score_format">Score: %1$d/%2$d</string>
+    <string name="practice_streak_format">Streak: %1$d (Best: %2$d)</string>
+    <string name="practice_feedback_correct">Correct! %1$s = (%2$d, %3$d)</string>
+    <string name="practice_feedback_wrong">Your answer: (%1$.1f, %2$.1f) • Expected: (%3$d, %4$d)</string>
+    <string name="err_no_answer_yet">Draw a vector or type coordinates first</string>
+    <string name="hint_construction_shown">Hint: follow the dashed construction lines!</string>
 </resources>

@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name">Мастер Векторов</string>
+
+    <!-- Start Screen -->
+    <string name="title_vectors_addition_subtraction">Сложение и вычитание векторов</string>
+    <string name="subtitle_learn_by_visualizing">Учитесь с помощью визуализации</string>
+    <string name="btn_start_now">Начать сейчас</string>
+    <string name="timer_auto_starting">Автозапуск через %1$d…</string>
+
+    <!-- Drawing Screen -->
+    <string name="instr_draw_vectors">Нарисуйте два вектора из центральной точки</string>
+    <string name="instr_draw_second">Теперь нарисуйте второй вектор</string>
+    <string name="instr_both_drawn">Оба вектора нарисованы! Нажмите «Далее».</string>
+    <string name="btn_next_addition">Далее: Сложение</string>
+
+    <!-- Addition Screen -->
+    <string name="title_vector_addition">Сложение векторов</string>
+    <string name="formula_addition">Формула: R = (x1 + x2, y1 + y2)</string>
+    <string name="btn_next_subtraction">Далее: Вычитание</string>
+    <string name="result_addition_format">Результат: (%.1f + %.1f, %.1f + %.1f) = (%.1f, %.1f)\nДлина: %.2f</string>
+
+    <!-- Subtraction Screen -->
+    <string name="title_vector_subtraction">Вычитание векторов</string>
+    <string name="formula_subtraction">Формула: D = (x1 - x2, y1 - y2)</string>
+    <string name="btn_next_summary">Далее: Итог</string>
+    <string name="result_subtraction_format">Результат: (%.1f - %.1f, %.1f - %.1f) = (%.1f, %.1f)\nДлина: %.2f</string>
+
+    <!-- Summary Screen -->
+    <string name="title_summary_overview">Общий обзор</string>
+    <string name="legend_v1_v2">Синий: Вектор 1 | Красный: Вектор 2</string>
+    <string name="legend_results">Зелёный: Сложение | Пурпурный: Вычитание</string>
+    <string name="btn_save_to_database">Сохранить в базу данных</string>
+    <string name="btn_restart">Начать заново</string>
+    <string name="btn_view_history">История</string>
+    <string name="msg_records_saved">Записи успешно сохранены!</string>
+    <string name="msg_please_wait">Пожалуйста, подождите…</string>
+
+    <!-- History Screen -->
+    <string name="title_saved_calculations">Сохранённые расчёты</string>
+    <string name="msg_no_records">Записей пока нет</string>
+    <string name="history_v1_v2">V1:(%.1f, %.1f) V2:(%.1f, %.1f)</string>
+    <string name="history_result">Результат: (%.1f, %.1f)</string>
+    <string name="history_length">Длина: %.2f</string>
+
+    <!-- Helper Lines Switches -->
+    <string name="switch_projections">Проекции</string>
+    <string name="switch_construction">Построение</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_logo_desc">Логотип приложения</string>
+
+    <!-- Language Selection Screen -->
+    <string name="title_select_language">Выберите язык интерфейса</string>
+    <string name="subtitle_select_language">Выберите предпочитаемый язык</string>
+    <string name="timer_language_remaining">Переход через %1$d сек…</string>
+    <string name="btn_continue">Продолжить</string>
+
+    <!-- Interactive Canvas & Manual Input -->
+    <string name="btn_reset_vectors">Сбросить</string>
+    <string name="btn_manual_input">Координаты</string>
+    <string name="switch_snap_grid">По сетке</string>
+    <string name="dialog_manual_title">Ввод координат векторов</string>
+    <string name="label_vector_1">Вектор 1 (Синий)</string>
+    <string name="label_vector_2">Вектор 2 (Красный)</string>
+    <string name="btn_apply">Применить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="err_invalid_number">Введите корректные числа</string>
+    <string name="err_zero_vector">Вектор не может быть (0, 0)</string>
+    <string name="hint_drag_vectors">Тяните концы v₁ или v₂ прямо на графике</string>
+    <string name="label_grid_step">Сетка: %1$s</string>
+
+    <!-- Vector Analytics & Polar Form -->
+    <string name="btn_vector_analytics">Анализ</string>
+    <string name="title_vector_analytics">Анализ векторов</string>
+    <string name="analytics_section_relation">Угол и расположение</string>
+    <string name="analytics_section_products">Произведения и проекция</string>
+    <string name="analytics_section_polar">Полярная форма и единичные векторы</string>
+    <string name="label_angle_between">Угол θ</string>
+    <string name="label_dot_product">Скалярное (v₁·v₂)</string>
+    <string name="label_parallelogram_area">Площадь паралл. |v₁×v₂|</string>
+    <string name="label_scalar_projection">Проекция v₁ на v₂</string>
+    <string name="relation_orthogonal">Перпендикулярны (⊥)</string>
+    <string name="relation_collinear_same">Коллинеарны (сонапр.)</string>
+    <string name="relation_collinear_opposite">Коллинеарны (против.)</string>
+    <string name="relation_acute">Острый угол</string>
+    <string name="relation_obtuse">Тупой угол</string>
+    <string name="angle_deg_rad_format">%1$.1f° (%2$.2f рад)</string>
+    <string name="analytics_chip_summary">θ = %1$.1f°  •  v₁·v₂ = %2$.1f</string>
+    <string name="polar_result_line">Угол: %1$.1f° (%2$.2f рад)  •  θ = %3$.1f°</string>
+    <string name="btn_close">Закрыть</string>
+
+    <!-- History 2.0 & Sharing -->
+    <string name="btn_share_chart">Поделиться</string>
+    <string name="btn_export_csv">Экспорт CSV</string>
+    <string name="btn_clear_all">Очистить всё</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_addition">Сложение</string>
+    <string name="filter_subtraction">Вычитание</string>
+    <string name="history_count_format">Записей: %1$d</string>
+    <string name="msg_record_deleted">Запись удалена</string>
+    <string name="btn_undo">Отменить</string>
+    <string name="dialog_clear_history_title">Очистить всю историю?</string>
+    <string name="dialog_clear_history_message">Все сохранённые вычисления векторов будут удалены без возможности восстановления.</string>
+    <string name="msg_history_cleared">История очищена</string>
+    <string name="hint_history_actions">Нажмите, чтобы открыть на графике • Свайп для удаления</string>
+    <string name="share_chooser_title">Поделиться расчётом</string>
+    <string name="export_chooser_title">Экспорт истории (CSV)</string>
+    <string name="err_share_failed">Не удалось подготовить файл для отправки</string>
+    <string name="cd_share_record">Поделиться записью</string>
+    <string name="cd_delete_record">Удалить запись</string>
+
+    <!-- Practice / Quiz Mode -->
+    <string name="btn_practice_mode">Тренажёр</string>
+    <string name="title_practice_mode">Тренажёр векторов</string>
+    <string name="diff_easy">Лёгкий</string>
+    <string name="diff_medium">Средний</string>
+    <string name="diff_hard">Сложный</string>
+    <string name="practice_prompt_format">Найдите %1$s</string>
+    <string name="practice_given_format">v₁ = (%1$d, %2$d)  •  v₂ = (%3$d, %4$d)</string>
+    <string name="practice_hint_draw_or_type">Нарисуйте ответ на сетке или введите (x, y)</string>
+    <string name="btn_check_answer">Проверить</string>
+    <string name="btn_next_task">Следующая задача</string>
+    <string name="btn_hint">Подсказка</string>
+    <string name="practice_score_format">Счёт: %1$d/%2$d</string>
+    <string name="practice_streak_format">Серия: %1$d (Рекорд: %2$d)</string>
+    <string name="practice_feedback_correct">Верно! %1$s = (%2$d, %3$d)</string>
+    <string name="practice_feedback_wrong">Ваш ответ: (%1$.1f, %2$.1f) • Правильно: (%3$d, %4$d)</string>
+    <string name="err_no_answer_yet">Сначала нарисуйте вектор или введите координаты</string>
+    <string name="hint_construction_shown">Подсказка: посмотрите на пунктирное построение!</string>
+</resources>

@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name">Mistrz Wektorów</string>
+
+    <!-- Start Screen -->
+    <string name="title_vectors_addition_subtraction">Dodawanie i odejmowanie wektorów</string>
+    <string name="subtitle_learn_by_visualizing">Ucz się przez wizualizację</string>
+    <string name="btn_start_now">Rozpocznij teraz</string>
+    <string name="timer_auto_starting">Automatyczny start za %1$d…</string>
+
+    <!-- Drawing Screen -->
+    <string name="instr_draw_vectors">Narysuj dwa wektory od punktu środkowego</string>
+    <string name="instr_draw_second">Teraz narysuj drugi wektor</string>
+    <string name="instr_both_drawn">Oba wektory narysowane! Kliknij Dalej.</string>
+    <string name="btn_next_addition">Dalej: Dodawanie</string>
+
+    <!-- Addition Screen -->
+    <string name="title_vector_addition">Dodawanie wektorów</string>
+    <string name="formula_addition">Wzór: R = (x1 + x2, y1 + y2)</string>
+    <string name="btn_next_subtraction">Dalej: Odejmowanie</string>
+    <string name="result_addition_format">Wynik: (%.1f + %.1f, %.1f + %.1f) = (%.1f, %.1f)\nDługość: %.2f</string>
+
+    <!-- Subtraction Screen -->
+    <string name="title_vector_subtraction">Odejmowanie wektorów</string>
+    <string name="formula_subtraction">Wzór: D = (x1 - x2, y1 - y2)</string>
+    <string name="btn_next_summary">Dalej: Podsumowanie</string>
+    <string name="result_subtraction_format">Wynik: (%.1f - %.1f, %.1f - %.1f) = (%.1f, %.1f)\nDługość: %.2f</string>
+
+    <!-- Summary Screen -->
+    <string name="title_summary_overview">Podsumowanie</string>
+    <string name="legend_v1_v2">Niebieski: Wektor 1 | Czerwony: Wektor 2</string>
+    <string name="legend_results">Zielony: Dodawanie | Purpurowy: Odejmowanie</string>
+    <string name="btn_save_to_database">Zapisz w bazie danych</string>
+    <string name="btn_restart">Zacznij od nowa</string>
+    <string name="btn_view_history">Historia</string>
+    <string name="msg_records_saved">Rekordy zostały zapisane!</string>
+    <string name="msg_please_wait">Proszę czekać…</string>
+
+    <!-- History Screen -->
+    <string name="title_saved_calculations">Zapisane obliczenia</string>
+    <string name="msg_no_records">Brak zapisanych obliczeń</string>
+    <string name="history_v1_v2">V1:(%.1f, %.1f) V2:(%.1f, %.1f)</string>
+    <string name="history_result">Wynik: (%.1f, %.1f)</string>
+    <string name="history_length">Długość: %.2f</string>
+
+    <!-- Helper Lines Switches -->
+    <string name="switch_projections">Rzuty</string>
+    <string name="switch_construction">Konstrukcja</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_logo_desc">Logo aplikacji</string>
+
+    <!-- Language Selection Screen -->
+    <string name="title_select_language">Wybierz język interfejsu</string>
+    <string name="subtitle_select_language">Wybierz preferowany język</string>
+    <string name="timer_language_remaining">Przejście za %1$d s…</string>
+    <string name="btn_continue">Kontynuuj</string>
+
+    <!-- Interactive Canvas & Manual Input -->
+    <string name="btn_reset_vectors">Wyczyść</string>
+    <string name="btn_manual_input">Współrzędne</string>
+    <string name="switch_snap_grid">Do siatki</string>
+    <string name="dialog_manual_title">Wprowadź współrzędne wektorów</string>
+    <string name="label_vector_1">Wektor 1 (Niebieski)</string>
+    <string name="label_vector_2">Wektor 2 (Czerwony)</string>
+    <string name="btn_apply">Zastosuj</string>
+    <string name="btn_cancel">Anuluj</string>
+    <string name="err_invalid_number">Wprowadź poprawne liczby</string>
+    <string name="err_zero_vector">Wektor nie może być (0, 0)</string>
+    <string name="hint_drag_vectors">Przeciągaj końce v₁ lub v₂ na żywo</string>
+    <string name="label_grid_step">Siatka: %1$s</string>
+
+    <!-- Vector Analytics & Polar Form -->
+    <string name="btn_vector_analytics">Analiza</string>
+    <string name="title_vector_analytics">Analiza wektorów</string>
+    <string name="analytics_section_relation">Kąt i relacja</string>
+    <string name="analytics_section_products">Iloczyny i rzut</string>
+    <string name="analytics_section_polar">Postać biegunowa i wersory</string>
+    <string name="label_angle_between">Kąt θ</string>
+    <string name="label_dot_product">Skalarny (v₁·v₂)</string>
+    <string name="label_parallelogram_area">Pole równol. |v₁×v₂|</string>
+    <string name="label_scalar_projection">Rzut v₁ na v₂</string>
+    <string name="relation_orthogonal">Prostopadłe (⊥)</string>
+    <string name="relation_collinear_same">Współliniowe (zgodne)</string>
+    <string name="relation_collinear_opposite">Współliniowe (przeciwne)</string>
+    <string name="relation_acute">Kąt ostry</string>
+    <string name="relation_obtuse">Kąt rozwarty</string>
+    <string name="angle_deg_rad_format">%1$.1f° (%2$.2f rad)</string>
+    <string name="analytics_chip_summary">θ = %1$.1f°  •  v₁·v₂ = %2$.1f</string>
+    <string name="polar_result_line">Kąt: %1$.1f° (%2$.2f rad)  •  θ = %3$.1f°</string>
+    <string name="btn_close">Zamknij</string>
+
+    <!-- History 2.0 & Sharing -->
+    <string name="btn_share_chart">Udostępnij</string>
+    <string name="btn_export_csv">Eksport CSV</string>
+    <string name="btn_clear_all">Wyczyść wszystko</string>
+    <string name="filter_all">Wszystkie</string>
+    <string name="filter_addition">Dodawanie</string>
+    <string name="filter_subtraction">Odejmowanie</string>
+    <string name="history_count_format">Zapisanych: %1$d</string>
+    <string name="msg_record_deleted">Usunięto wpis</string>
+    <string name="btn_undo">Cofnij</string>
+    <string name="dialog_clear_history_title">Wyczyścić całą historię?</string>
+    <string name="dialog_clear_history_message">Wszystkie zapisane obliczenia wektorów zostaną trwale usunięte.</string>
+    <string name="msg_history_cleared">Historia wyczyszczona</string>
+    <string name="hint_history_actions">Dotknij, aby otworzyć na wykresie • Przesuń, aby usunąć</string>
+    <string name="share_chooser_title">Udostępnij obliczenia</string>
+    <string name="export_chooser_title">Eksport historii (CSV)</string>
+    <string name="err_share_failed">Nie udało się przygotować pliku do udostępnienia</string>
+    <string name="cd_share_record">Udostępnij wpis</string>
+    <string name="cd_delete_record">Usuń wpis</string>
+
+    <!-- Practice / Quiz Mode -->
+    <string name="btn_practice_mode">Tryb ćwiczeń</string>
+    <string name="title_practice_mode">Trening wektorów</string>
+    <string name="diff_easy">Łatwy</string>
+    <string name="diff_medium">Średni</string>
+    <string name="diff_hard">Trudny</string>
+    <string name="practice_prompt_format">Znajdź %1$s</string>
+    <string name="practice_given_format">v₁ = (%1$d, %2$d)  •  v₂ = (%3$d, %4$d)</string>
+    <string name="practice_hint_draw_or_type">Narysuj odpowiedź na siatce lub wpisz (x, y)</string>
+    <string name="btn_check_answer">Sprawdź</string>
+    <string name="btn_next_task">Następne zadanie</string>
+    <string name="btn_hint">Podpowiedź</string>
+    <string name="practice_score_format">Wynik: %1$d/%2$d</string>
+    <string name="practice_streak_format">Seria: %1$d (Rekord: %2$d)</string>
+    <string name="practice_feedback_correct">Dobrze! %1$s = (%2$d, %3$d)</string>
+    <string name="practice_feedback_wrong">Twoja odp.: (%1$.1f, %2$.1f) • Poprawnie: (%3$d, %4$d)</string>
+    <string name="err_no_answer_yet">Najpierw narysuj wektor lub wpisz współrzędne</string>
+    <string name="hint_construction_shown">Podpowiedź: zobacz przerywane linie konstrukcyjne!</string>
+</resources>

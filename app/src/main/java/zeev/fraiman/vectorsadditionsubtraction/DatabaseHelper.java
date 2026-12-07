@@ -6,6 +6,9 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,7 +34,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        String CREATE_TABLE = "CREATE TABLE " + TABLE_NAME + "("
+        String createTable = "CREATE TABLE " + TABLE_NAME + "("
                 + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + COLUMN_X1 + " REAL,"
                 + COLUMN_Y1 + " REAL,"
@@ -41,7 +44,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COLUMN_RX + " REAL,"
                 + COLUMN_RY + " REAL,"
                 + COLUMN_LEN + " REAL" + ")";
-        db.execSQL(CREATE_TABLE);
+        db.execSQL(createTable);
     }
 
     @Override
@@ -66,10 +69,57 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return id;
     }
 
+    public long restoreRecord(@NonNull VectorRecord record) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_ID, record.getId());
+        values.put(COLUMN_X1, record.getX1());
+        values.put(COLUMN_Y1, record.getY1());
+        values.put(COLUMN_X2, record.getX2());
+        values.put(COLUMN_Y2, record.getY2());
+        values.put(COLUMN_OP, record.getOperation());
+        values.put(COLUMN_RX, record.getResultX());
+        values.put(COLUMN_RY, record.getResultY());
+        values.put(COLUMN_LEN, record.getLength());
+        long id = db.insertWithOnConflict(TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+        db.close();
+        return id;
+    }
+
+    public int deleteRecord(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rows = db.delete(TABLE_NAME, COLUMN_ID + " = ?", new String[]{String.valueOf(id)});
+        db.close();
+        return rows;
+    }
+
+    public void clearAllRecords() {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete(TABLE_NAME, null, null);
+        db.close();
+    }
+
+    @NonNull
     public List<VectorRecord> getAllRecords() {
+        return getRecordsByOperation(null);
+    }
+
+    @NonNull
+    public List<VectorRecord> getRecordsByOperation(@Nullable String operationFilter) {
         List<VectorRecord> records = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_NAME + " ORDER BY " + COLUMN_ID + " DESC", null);
+        Cursor cursor;
+        if (operationFilter == null || operationFilter.isEmpty()) {
+            cursor = db.rawQuery(
+                    "SELECT * FROM " + TABLE_NAME + " ORDER BY " + COLUMN_ID + " DESC",
+                    null
+            );
+        } else {
+            cursor = db.rawQuery(
+                    "SELECT * FROM " + TABLE_NAME + " WHERE " + COLUMN_OP + " = ? ORDER BY " + COLUMN_ID + " DESC",
+                    new String[]{operationFilter}
+            );
+        }
 
         if (cursor.moveToFirst()) {
             do {

@@ -1,9 +1,69 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- EdTech Material 3 Theme -->
     <style name="Base.Theme.VectorsAdditionSubtraction" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/edtech_primary</item>
+        <item name="colorOnPrimary">@color/edtech_on_primary</item>
+        <item name="colorPrimaryContainer">@color/edtech_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/edtech_on_primary_container</item>
+
+        <item name="colorSecondary">@color/edtech_secondary</item>
+        <item name="colorOnSecondary">@color/edtech_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/edtech_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/edtech_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/edtech_tertiary</item>
+        <item name="colorOnTertiary">@color/edtech_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/edtech_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/edtech_on_tertiary_container</item>
+
+        <item name="android:colorBackground">@color/edtech_background</item>
+        <item name="colorSurface">@color/edtech_background</item>
+        <item name="colorSurfaceContainerLowest">@color/edtech_surface</item>
+        <item name="colorSurfaceContainerLow">@color/edtech_surface</item>
+        <item name="colorSurfaceContainer">@color/edtech_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/edtech_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/edtech_surface_variant</item>
+        <item name="colorOnSurface">@color/edtech_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/edtech_on_surface_variant</item>
+        <item name="colorOutline">@color/edtech_outline</item>
+        <item name="colorOutlineVariant">@color/edtech_outline_variant</item>
     </style>
 
     <style name="Theme.VectorsAdditionSubtraction" parent="Base.Theme.VectorsAdditionSubtraction" />
+
+    <!-- Reusable EdTech Component Styles -->
+    <style name="Widget.EdTech.Button.Primary" parent="Widget.Material3.Button">
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="iconGravity">textEnd</item>
+        <item name="iconPadding">10dp</item>
+    </style>
+
+    <style name="Widget.EdTech.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+    </style>
+
+    <style name="Widget.EdTech.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+    </style>
+
+    <style name="Widget.EdTech.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/edtech_surface</item>
+        <item name="strokeColor">@color/edtech_outline_variant</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
 </resources>

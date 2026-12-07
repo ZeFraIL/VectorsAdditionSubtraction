@@ -1,47 +1,25 @@
 # VectorDrawingView
 
 ## الوصف
-`VectorDrawingView` هو عرض مخصص (Custom View) في أندرويد مصمم لتقديم رسومات المتجهات على لوحة رسم (Canvas). يتولى عرض نظام الإحداثيات، ومتجهات المدخلات، ومتجهات النتائج، وخطوط المساعدة التعليمية (المساقط ومتوازي الأضلاع/مثلث البناء). يدعم التغذية الراجعة للرسم في الوقت الفعلي، والرسوم المتحركة السلسة، والقياس التلقائي لضمان احتواء جميع الرسومات داخل حدود العرض.
+`VectorDrawingView` هي عنصر `View` مخصص يعرض مستوى الإحداثيات الرياضي التفاعلي عبر شاشات الرسم والجمع والطرح والملخص والتدريب. تتضمن **شبكة تكيفية 1–2–5** مع شارة حية لخطوة الشبكة، **المحاذاة إلى الشبكة**، **تحجيماً تلقائياً ذكياً ثنائي الاتجاه (`autoScale`)**، **سحباً مباشراً للنهايات** مع مقابض لمس متوهجة، **قوس الزاوية $\theta$** مع كشف تلقائي لـ**الزاوية القائمة (`∟`)**، خطوط الإسقاط والإنشاء، وعرض التلميحات وإجابات المستخدم في وضع التدريب.
 
-## الأساليب (Methods)
-### `VectorDrawingView(Context, AttributeSet)` (المُنشئ)
-- **الوصف**: يهيئ العرض ويستدعي أسلوب `init()` لإعداد أدوات الرسم (Paints).
+## الواجهات
+### `OnVectorsChangedListener`
+- `onVectorsChanged(float x1, float y1, float x2, float y2)` — تُستدعى لحظياً أثناء سحب المستخدم لرأس `v₁` أو `v₂`.
 
-### `init()`
-- **الوصف**: يضبط كائنات `Paint` المختلفة المستخدمة لرسم خطوط الشبكة، والمتجهات بألوان مختلفة، وخطوط المساعدة المتقطعة.
+## الدوال العامة الرئيسية
+- `setVectors(float x1, float y1, float x2, float y2)` / `setTempVector(float tx, float ty)` / `resetCanvas()`
+- `setResult(float rx, float ry)` / `setResult2(float rx2, float ry2)` / `clearResult()`
+- `setSnapToGrid(boolean)` / `snapCoordinate(float)` / `getGridStepMath()`
+- `setEndpointDraggingEnabled(boolean)` / `setOnVectorsChangedListener(OnVectorsChangedListener)`
+- `screenToMathX(float)` / `screenToMathY(float)` / `autoScale()`
+- `setShowProjections(boolean)` / `setShowConstruction(boolean)` / `setShowAngle(boolean)` / `setIsSubtraction(boolean)` / `setAnimationProgress(float)`
+- `setUserAnswer(float ux, float uy, Boolean isCorrect)` / `clearUserAnswer()` / `setPracticeHint(PracticeEngine.Operation)`
 
-### `setVectors(float x1, float y1, float x2, float y2)`
-- **الوصف**: يضبط نقاط النهاية لمتجهي المدخلات الرئيسيين ويحفز إعادة الرسم.
-
-### `setTempVector(float tx, float ty)`
-- **الوصف**: يضبط الإحداثيات لمتجه "مباشر" مؤقت يرسمه المستخدم ويحفز إعادة الرسم.
-
-### `autoScale()`
-- **الوصف**: يحسب عامل القياس الأمثل لضمان رؤية جميع المتجهات النشطة ونتائجها على الشاشة مع هامش أمان.
-
-### `setResult(float rx, float ry)`
-- **الوصف**: يضبط الإحداثيات لمتجه النتيجة الأساسي (مثل المجموع) ويفعل عرضه.
-
-### `setResult2(float rx2, float ry2)`
-- **الوصف**: يضبط الإحداثيات لمتجه نتيجة ثانٍ (مثل الفرق) المستخدم في عرض الملخص.
-
-### `setIsSubtraction(boolean isSubtraction)`
-- **الوصف**: يبدل وضع العرض بين الجمع والطرح، مما يؤثر على كيفية رسم خطوط البناء.
-
-### `setShowProjections(boolean show)`
-- **الوصف**: يفعل أو يعطل رسم خطوط المسقط المتقطعة إلى محوري X و Y.
-
-### `setShowConstruction(boolean show)`
-- **الوصف**: يفعل أو يعطل رسم خطوط البناء الهندسي (قواعد متوازي الأضلاع أو المثلث).
-
-### `setAnimationProgress(float progress)`
-- **الوصف**: يضبط التقدم الحالي (0.0 إلى 1.0) للرسوم المتحركة لبناء المتجه.
-
-### `onDraw(Canvas canvas)`
-- **الوصف**: أسلوب الرسم الأساسي. يطبق التحويلات (النقل والقياس)، ويرسم شبكة الإحداثيات، ونقطة الأصل، وجميع المتجهات وخطوط المساعدة المفعلة.
-
-### `drawProjections(Canvas, float, float, int)`
-- **الوصف**: أسلوب مساعد لرسم خطوط متقطعة من رأس المتجه إلى المحاور باستخدام لون محدد.
-
-### `drawArrow(Canvas, float, float, float, float, Paint)`
-- **الوصف**: أسلوب مساعد لرسم متجه كخط مع رأس سهم عند نقطة الوجهة.
+## طبقات التصيير (`onDraw`)
+1. خلفية اللوحة المتوافقة مع السمة والشبكة التكيفية 1–2–5 (`drawGrid`).
+2. محورا `X` و`Y` مع رؤوس الأسهم والتسميات.
+3. إسقاطات اختيارية على المحاور وخطوط إنشاء متقطعة لمتوازي الأضلاع / المتجه المعاكس.
+4. قوس الزاوية $\theta$ أو مربع الزاوية القائمة `∟` مع شارة الدرجات (`drawAngleBetweenVectors`)، بالإضافة إلى تلميحات الإنشاء في وضع التدريب (`drawPracticeConstructionHint`).
+5. `v₁` و`v₂` (مع مقابض السحب)، متجه المعاينة الحية، متجهات النتيجة `R`/`D`، ومتجه إجابة المستخدم في وضع التدريب (`?` / `✓` / `✗`).
+6. علامة نقطة الأصل وشارة خطوة الشبكة أسفل اليسار (`drawGridScaleChip`).

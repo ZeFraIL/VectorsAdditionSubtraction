@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name">Mistr Vektorů</string>
+
+    <!-- Start Screen -->
+    <string name="title_vectors_addition_subtraction">Sčítání a odčítání vektorů</string>
+    <string name="subtitle_learn_by_visualizing">Učte se pomocí vizualizace</string>
+    <string name="btn_start_now">Začít nyní</string>
+    <string name="timer_auto_starting">Automatické spuštění za %1$d…</string>
+
+    <!-- Drawing Screen -->
+    <string name="instr_draw_vectors">Nakreslete dva vektory ze středového bodu</string>
+    <string name="instr_draw_second">Nyní nakreslete druhý vektor</string>
+    <string name="instr_both_drawn">Oba vektory nakresleny! Klikněte na Další.</string>
+    <string name="btn_next_addition">Další: Sčítání</string>
+
+    <!-- Addition Screen -->
+    <string name="title_vector_addition">Sčítání vektorů</string>
+    <string name="formula_addition">Vzorec: R = (x1 + x2, y1 + y2)</string>
+    <string name="btn_next_subtraction">Další: Odčítání</string>
+    <string name="result_addition_format">Výsledek: (%.1f + %.1f, %.1f + %.1f) = (%.1f, %.1f)\nDélka: %.2f</string>
+
+    <!-- Subtraction Screen -->
+    <string name="title_vector_subtraction">Odčítání vektorů</string>
+    <string name="formula_subtraction">Vzorec: D = (x1 - x2, y1 - y2)</string>
+    <string name="btn_next_summary">Další: Souhrn</string>
+    <string name="result_subtraction_format">Výsledek: (%.1f - %.1f, %.1f - %.1f) = (%.1f, %.1f)\nDélka: %.2f</string>
+
+    <!-- Summary Screen -->
+    <string name="title_summary_overview">Souhrnný přehled</string>
+    <string name="legend_v1_v2">Modrá: Vektor 1 | Červená: Vektor 2</string>
+    <string name="legend_results">Zelená: Sčítání | Purpurová: Odčítání</string>
+    <string name="btn_save_to_database">Uložit do databáze</string>
+    <string name="btn_restart">Začít znovu</string>
+    <string name="btn_view_history">Historie</string>
+    <string name="msg_records_saved">Záznamy byly úspěšně uloženy!</string>
+    <string name="msg_please_wait">Prosím čekejte…</string>
+
+    <!-- History Screen -->
+    <string name="title_saved_calculations">Uložené výpočty</string>
+    <string name="msg_no_records">Zatím žádné záznamy</string>
+    <string name="history_v1_v2">V1:(%.1f, %.1f) V2:(%.1f, %.1f)</string>
+    <string name="history_result">Výsledek: (%.1f, %.1f)</string>
+    <string name="history_length">Délka: %.2f</string>
+
+    <!-- Helper Lines Switches -->
+    <string name="switch_projections">Projekce</string>
+    <string name="switch_construction">Konstrukce</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_logo_desc">Logo aplikace</string>
+
+    <!-- Language Selection Screen -->
+    <string name="title_select_language">Vyberte jazyk rozhraní</string>
+    <string name="subtitle_select_language">Zvolte preferovaný jazyk</string>
+    <string name="timer_language_remaining">Pokračování za %1$d s…</string>
+    <string name="btn_continue">Pokračovat</string>
+
+    <!-- Interactive Canvas & Manual Input -->
+    <string name="btn_reset_vectors">Vymazat</string>
+    <string name="btn_manual_input">Souřadnice</string>
+    <string name="switch_snap_grid">K mřížce</string>
+    <string name="dialog_manual_title">Zadejte souřadnice vektorů</string>
+    <string name="label_vector_1">Vektor 1 (Modrý)</string>
+    <string name="label_vector_2">Vektor 2 (Červený)</string>
+    <string name="btn_apply">Použít</string>
+    <string name="btn_cancel">Zrušit</string>
+    <string name="err_invalid_number">Zadejte platná čísla</string>
+    <string name="err_zero_vector">Vektor nemůže být (0, 0)</string>
+    <string name="hint_drag_vectors">Přetahujte konce v₁ nebo v₂ živě</string>
+    <string name="label_grid_step">Mřížka: %1$s</string>
+
+    <!-- Vector Analytics & Polar Form -->
+    <string name="btn_vector_analytics">Analýza</string>
+    <string name="title_vector_analytics">Analýza vektorů</string>
+    <string name="analytics_section_relation">Úhel a poloha</string>
+    <string name="analytics_section_products">Součiny a průmět</string>
+    <string name="analytics_section_polar">Polární tvar a jednotkové vektory</string>
+    <string name="label_angle_between">Úhel θ</string>
+    <string name="label_dot_product">Skalární (v₁·v₂)</string>
+    <string name="label_parallelogram_area">Obsah rovnoběž. |v₁×v₂|</string>
+    <string name="label_scalar_projection">Průmět v₁ na v₂</string>
+    <string name="relation_orthogonal">Kolmé (⊥)</string>
+    <string name="relation_collinear_same">Kolineární (souhlasné)</string>
+    <string name="relation_collinear_opposite">Kolineární (opačné)</string>
+    <string name="relation_acute">Ostrý úhel</string>
+    <string name="relation_obtuse">Tupý úhel</string>
+    <string name="angle_deg_rad_format">%1$.1f° (%2$.2f rad)</string>
+    <string name="analytics_chip_summary">θ = %1$.1f°  •  v₁·v₂ = %2$.1f</string>
+    <string name="polar_result_line">Úhel: %1$.1f° (%2$.2f rad)  •  θ = %3$.1f°</string>
+    <string name="btn_close">Zavřít</string>
+
+    <!-- History 2.0 & Sharing -->
+    <string name="btn_share_chart">Sdílet</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="btn_clear_all">Vymazat vše</string>
+    <string name="filter_all">Vše</string>
+    <string name="filter_addition">Sčítání</string>
+    <string name="filter_subtraction">Odčítání</string>
+    <string name="history_count_format">Uloženo: %1$d</string>
+    <string name="msg_record_deleted">Záznam smazán</string>
+    <string name="btn_undo">Zpět</string>
+    <string name="dialog_clear_history_title">Vymazat celou historii?</string>
+    <string name="dialog_clear_history_message">Všechny uložené výpočty vektorů budou trvale odstraněny.</string>
+    <string name="msg_history_cleared">Historie vymazána</string>
+    <string name="hint_history_actions">Klepnutím otevřete v grafu • Přejetím smažete</string>
+    <string name="share_chooser_title">Sdílet výpočet</string>
+    <string name="export_chooser_title">Export historie (CSV)</string>
+    <string name="err_share_failed">Nepodařilo se připravit soubor ke sdílení</string>
+    <string name="cd_share_record">Sdílet záznam</string>
+    <string name="cd_delete_record">Smazat záznam</string>
+
+    <!-- Practice / Quiz Mode -->
+    <string name="btn_practice_mode">Procvičování</string>
+    <string name="title_practice_mode">Procvičování vektorů</string>
+    <string name="diff_easy">Lehký</string>
+    <string name="diff_medium">Střední</string>
+    <string name="diff_hard">Těžký</string>
+    <string name="practice_prompt_format">Najděte %1$s</string>
+    <string name="practice_given_format">v₁ = (%1$d, %2$d)  •  v₂ = (%3$d, %4$d)</string>
+    <string name="practice_hint_draw_or_type">Nakreslete odpověď na mřížce nebo zadejte (x, y)</string>
+    <string name="btn_check_answer">Zkontrolovat</string>
+    <string name="btn_next_task">Další úloha</string>
+    <string name="btn_hint">Nápověda</string>
+    <string name="practice_score_format">Skóre: %1$d/%2$d</string>
+    <string name="practice_streak_format">Série: %1$d (Rekord: %2$d)</string>
+    <string name="practice_feedback_correct">Správně! %1$s = (%2$d, %3$d)</string>
+    <string name="practice_feedback_wrong">Vaše odp.: (%1$.1f, %2$.1f) • Správně: (%3$d, %4$d)</string>
+    <string name="err_no_answer_yet">Nejprve nakreslete vektor nebo zadejte souřadnice</string>
+    <string name="hint_construction_shown">Nápověda: podívejte se na přerušované čáry konstrukce!</string>
+</resources>

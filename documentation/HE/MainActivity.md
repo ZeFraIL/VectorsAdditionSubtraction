@@ -1,8 +1,8 @@
 # MainActivity
 
 ## תיאור
-`MainActivity` היא נקודת הכניסה של האפליקציה. המחלקה יורשת מ-`AppCompatActivity` ומשמשת כמארח הראשי עבור מערכת הניווט (Navigation). היא מאתחלת את ה-`NavHostFragment` שמנהל את הצגת הפרגמנטים השונים המייצגים את שלבי התרגיל.
+`MainActivity` היא מסך העבודה הראשי של האפליקציה, הנפתח לאחר `LanguageActivity`. היא יורשת מ-`AppCompatActivity` ומארחת את `NavHostFragment` של Navigation Component לניהול מעברים בין פרגמנטים (`StartFragment`, `DrawingFragment`, `AdditionFragment`, `SubtractionFragment`, `SummaryFragment`, `HistoryFragment`).
 
 ## מתודות
 ### `onCreate(Bundle savedInstanceState)`
-- **תיאור**: מאתחלת את האקטיביטי, מגדירה תצוגה מקצה לקצה (edge-to-edge), וקובעת את תוכן התצוגה לפי `activity_main.xml`. כמו כן, היא מטפלת במרווחי החלון (Window Insets) כדי להבטיח שהממשק יוצג נכון ביחס לסרגלי המערכת.
+- **תיאור**: מחילה את השפה השמורה דרך `LanguageManager.applySavedLanguage(this)`, מפעילה תצוגת Edge-to-Edge, טוענת את `activity_main.xml` עם רקע EdTech ומטפלת בריווח של סרגלי המערכת (`WindowInsetsCompat`).

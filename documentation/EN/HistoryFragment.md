@@ -1,14 +1,23 @@
 # HistoryFragment
 
 ## Description
-`HistoryFragment` displays a list of all previously saved vector calculations. It retrieves data from the SQLite database in a background thread and presents it using a `RecyclerView`.
+`HistoryFragment` implements **History 2.0**: it loads saved calculations from SQLite on a background thread and provides operation filter chips (**All**, **Addition**, **Subtraction**), a live record counter, tap-to-open on `SummaryFragment`, **swipe-to-delete (and button delete) with Snackbar Undo**, **Clear all** with confirmation dialog, individual record text sharing, and **Export CSV** via `VectorShareHelper`.
 
 ## Methods
 ### `onCreateView(LayoutInflater, ViewGroup, Bundle)`
-- **Description**: Inflates the `fragment_history.xml` layout.
+- **Description**: Inflates `fragment_history.xml`.
 
 ### `onViewCreated(View, Bundle)`
-- **Description**: Initializes the background fetch of database records. Once loaded, it hides the loading spinner and either shows a "No records" message or updates the `RecyclerView` with the `HistoryAdapter`.
+- **Description**: Initializes `HistoryAdapter`, `ItemTouchHelper` swipe gestures, filter `ChipGroup`, **Export CSV**, and **Clear all** actions, then loads records.
+
+### `loadRecords()`
+- **Description**: Queries `DatabaseHelper.getRecordsByOperation` on a background thread and updates the list and empty/count UI.
+
+### `deleteRecordWithUndo(View, VectorRecord, int)`
+- **Description**: Removes the record from the adapter and SQLite, displaying a `Snackbar` whose **Undo** action restores the exact record via `DatabaseHelper.restoreRecord`.
+
+### `confirmClearAll()`
+- **Description**: Shows a Material confirmation dialog before clearing all saved calculations.
 
 ### `onDestroy()`
-- **Description**: Shuts down the background executor.
+- **Description**: Shuts down the background `ExecutorService`.

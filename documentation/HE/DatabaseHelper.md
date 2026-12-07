@@ -1,20 +1,23 @@
 # DatabaseHelper
 
 ## תיאור
-`DatabaseHelper` היא מחלקת עזר המנהלת את מסד הנתונים המקומי מסוג SQLite של האפליקציה. היא אחראית על יצירת טבלאות, ניהול גרסאות מסד הנתונים, ומספקת מתודות להכנסת רשומות וקטורים חדשות ושליפת כל הרשומות השמורות עבור תצוגת ההיסטוריה.
+`DatabaseHelper` יורשת מ-`SQLiteOpenHelper` ומנהלת את מסד הנתונים המקומי `vectors.db` (טבלת `records`), כולל הוספה, שאילתות מסוננות, מחיקת רשומה בודדת, שחזור לפי מזהה מדויק לצורך Undo וניקוי מלא של הטבלה.
 
 ## מתודות
-### `DatabaseHelper(Context context)` (בנאי)
-- **תיאור**: מאתחל את העוזר עם שם וגרסת מסד הנתונים.
+### `onCreate(SQLiteDatabase)` / `onUpgrade(SQLiteDatabase, int, int)`
+- **תיאור**: יוצרת ומשדרגת את סכמת טבלת `records` (`id`, `x1`, `y1`, `x2`, `y2`, `operation`, `resultX`, `resultY`, `length`).
 
-### `onCreate(SQLiteDatabase db)`
-- **תיאור**: נקראת כאשר מסד הנתונים נוצר בפעם הראשונה. היא מריצה את פקודת ה-SQL ליצירת טבלת `records` עם עמודות לקואורדינטות, סוג פעולה, תוצאה ואורך.
+### `insertRecord(float, float, float, float, String, float, float, double)`
+- **תיאור**: מוסיפה חישוב וקטורי חדש ומחזירה את מזהה השורה.
 
-### `onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion)`
-- **תיאור**: מטפלת בעדכוני סכימה של מסד הנתונים. כרגע מוחקת את הטבלה הקיימת ויוצרת אותה מחדש.
+### `restoreRecord(VectorRecord)`
+- **תיאור**: מכניסה מחדש רשומה שנמחקה עם ה-`id` המקורי שלה (`CONFLICT_REPLACE`) כך ש-Undo שומר על הסדר הכרונולוגי.
 
-### `insertRecord(...)`
-- **תיאור**: מכניסה חישוב וקטור חדש למסד הנתונים. מתודה זו מבוצעת בדרך כלל בתהליך רקע (Background thread).
+### `deleteRecord(int)`
+- **תיאור**: מוחקת רשומה בודדת לפי `id`.
 
-### `getAllRecords()`
-- **תיאור**: מתשאלת את מסד הנתונים ומחזירה רשימה של כל אובייקטי ה-`VectorRecord`, ממוינים לפי מזהה בסדר יורד.
+### `clearAllRecords()`
+- **תיאור**: מוחקת את כל החישובים השמורים מטבלת `records`.
+
+### `getAllRecords()` / `getRecordsByOperation(String)`
+- **תיאור**: שולפת את כל הרשומות או מסננת לפי `"Addition"` / `"Subtraction"`, ממוינות מהחדשה לישנה (`id DESC`).

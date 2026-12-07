@@ -1,20 +1,23 @@
 # DatabaseHelper
 
 ## الوصف
-`DatabaseHelper` هي فئة مساعدة تدير قاعدة بيانات SQLite المحلية للتطبيق. تتولى إنشاء الجداول، وإدارة إصدارات قاعدة البيانات، وتوفر أساليب لإدراج سجلات متجهات جديدة واسترجاع جميع السجلات المحفوظة لعرض السجل (History).
+تمتد `DatabaseHelper` من `SQLiteOpenHelper` لإدارة قاعدة البيانات المحلية `vectors.db` (جدول `records`)، مع دعم الإدراج، الاستعلامات المصفّاة، حذف سجل واحد، الاستعادة بالمعرّف الأصلي لعملية Undo، ومسح الجدول بالكامل.
 
-## الأساليب (Methods)
-### `DatabaseHelper(Context context)` (المُنشئ)
-- **الوصف**: يهيئ المساعد باسم قاعدة البيانات وإصدارها.
+## الدوال
+### `onCreate(SQLiteDatabase)` / `onUpgrade(SQLiteDatabase, int, int)`
+- **الوصف**: إنشاء وترقية مخطط جدول `records` (`id`, `x1`, `y1`, `x2`, `y2`, `operation`, `resultX`, `resultY`, `length`).
 
-### `onCreate(SQLiteDatabase db)`
-- **الوصف**: يتم استدعاؤها عند إنشاء قاعدة البيانات لأول مرة. تنفذ أمر SQL لإنشاء جدول `records` مع أعمدة لإحداثيات المتجهات، ونوع العملية، والنتيجة، والطول.
+### `insertRecord(float, float, float, float, String, float, float, double)`
+- **الوصف**: إدراج حساب متجهي جديد وإرجاع معرّف الصف.
 
-### `onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion)`
-- **الوصف**: تعالج تحديثات نظام قاعدة البيانات. تقوم حالياً بحذف الجدول الموجود وإعادة إنشائه.
+### `restoreRecord(VectorRecord)`
+- **الوصف**: إعادة إدراج سجل محذوف باستخدام `id` الأصلي (`CONFLICT_REPLACE`) حتى يحافظ التراجع (Undo) على الترتيب الزمني.
 
-### `insertRecord(...)`
-- **الوصف**: تدرج عملية حسابية جديدة للمتجهات في قاعدة البيانات. يتم تنفيذ هذا الأسلوب عادةً في خيط خلفي (Background thread).
+### `deleteRecord(int)`
+- **الوصف**: حذف سجل واحد حسب `id`.
 
-### `getAllRecords()`
-- **الوصف**: تستعلم قاعدة البيانات وترجع قائمة بجميع كائنات `VectorRecord` مرتبة حسب المعرف تنازلياً.
+### `clearAllRecords()`
+- **الوصف**: إزالة جميع الحسابات المحفوظة من جدول `records`.
+
+### `getAllRecords()` / `getRecordsByOperation(String)`
+- **الوصف**: استرجاع كل السجلات أو تصفيتها حسب `"Addition"` / `"Subtraction"` بترتيب الأحدث أولاً (`id DESC`).

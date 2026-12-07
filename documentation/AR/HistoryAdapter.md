@@ -1,20 +1,20 @@
 # HistoryAdapter
 
 ## الوصف
-`HistoryAdapter` هو محول `RecyclerView` قياسي يربط قائمة من كائنات `VectorRecord` بواجهة المستخدم. يتم عرض كل سجل داخل `MaterialCardView` كما هو محدد في `item_vector_record.xml`.
+تربط `HistoryAdapter` عناصر `VectorRecord` ببطاقات Material 3 من `item_vector_record.xml`. تعرض كل بطاقة شارة ملونة `+` / `−`، عنوان العملية المترجم، شارة الطول، إحداثيات المدخلات والنتيجة، الزاوية المحسوبة $\theta$ والضرب القياسي $v_1 \cdot v_2$، وأزرار أيقونة سريعة لـ**المشاركة** و**الحذف**، بينما يؤدي النقر على البطاقة إلى فتح المتجهات على لوحة الملخص.
 
-## الأساليب (Methods)
-### `HistoryAdapter(List<VectorRecord>)` (المُنشئ)
-- **الوصف**: يهيئ المحول مع قائمة البيانات.
+## الواجهات
+### `OnRecordActionListener`
+- `onOpenRecord(VectorRecord)` — يفتح السجل في `SummaryFragment`.
+- `onShareRecord(VectorRecord)` — يشارك تقريراً رياضياً منسّقاً للسجل.
+- `onDeleteRecord(VectorRecord, int)` — يحذف السجل مع دعم التراجع (Undo).
 
-### `onCreateViewHolder(...)`
-- **الوصف**: ينفخ تخطيط العنصر وينشئ مثيلاً جديداً من `ViewHolder`.
+## الدوال
+### `setRecords(List<VectorRecord>)` / `getRecords()`
+- **الوصف**: استبدال القائمة المعروضة حالياً أو إرجاع نسخة منها (تُستخدم للتصفية وتصدير CSV).
 
-### `onBindViewHolder(...)`
-- **الوصف**: يملأ عروض العناصر (نوع العملية، الإحداثيات، النتيجة، الطول) بالبيانات من كائن `VectorRecord` المحدد.
+### `getRecordAt(int)` / `removeAt(int)` / `insertAt(int, VectorRecord)`
+- **الوصف**: دعم السحب للحذف واستعادة Undo في الموضع الأصلي بدقة.
 
-### `getItemCount()`
-- **الوصف**: يرجع العدد الإجمالي للسجلات في القائمة.
-
-### `ViewHolder` (فئة داخلية ثابتة)
-- **الوصف**: يحتفظ بمراجع للعروض داخل كل بطاقة عنصر لتحسين الأداء من خلال إعادة تدوير العروض.
+### `onBindViewHolder(ViewHolder, int)`
+- **الوصف**: تنسيق شارات العملية، تنسيق الإحداثيات والمؤشرات عبر `VectorMath`، وربط مستمعات الفتح والمشاركة والحذف.

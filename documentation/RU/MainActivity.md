@@ -1,8 +1,8 @@
 # MainActivity
 
 ## Описание
-`MainActivity` является точкой входа в приложение. Класс наследуется от `AppCompatActivity` и служит основным хостом для навигационной системы. Он инициализирует `NavHostFragment`, который управляет отображением различных фрагментов, представляющих этапы упражнений с векторами.
+`MainActivity` — основная рабочая активность приложения, открываемая после `LanguageActivity`. Наследуется от `AppCompatActivity` и выступает контейнером для Navigation Component (`NavHostFragment`), управляющего переходами между учебными фрагментами (`StartFragment`, `DrawingFragment`, `AdditionFragment`, `SubtractionFragment`, `SummaryFragment`, `HistoryFragment`).
 
 ## Методы
 ### `onCreate(Bundle savedInstanceState)`
-- **Описание**: Инициализирует активность, настраивает отображение «от края до края» (edge-to-edge) и устанавливает макет `activity_main.xml`. Также обрабатывает отступы окон, чтобы интерфейс корректно отображался с учетом системных панелей.
+- **Описание**: Применяет сохранённый язык через `LanguageManager.applySavedLanguage(this)`, включает отображение Edge-to-Edge, устанавливает разметку `activity_main.xml` с фоном EdTech и настраивает системные отступы (`WindowInsetsCompat`).

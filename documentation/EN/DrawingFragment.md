@@ -1,11 +1,20 @@
 # DrawingFragment
 
 ## Description
-`DrawingFragment` is where the user interactively creates two vectors. It captures touch events on the `VectorDrawingView` to determine the vectors' coordinates. The vectors are drawn from the center of the screen, following the user's finger in real-time until the touch is released.
+`DrawingFragment` is Step 1 of the 4-step interactive lesson. Users draw `v₁` (blue) and `v₂` (red) directly on `VectorDrawingView` or enter exact coordinates through a Material 3 dialog. It includes a **Snap to Grid** switch, a **Reset** button, accidental origin-tap filtering, live endpoint fine-tuning once both vectors exist, and state restoration when navigating back.
 
 ## Methods
 ### `onCreateView(LayoutInflater, ViewGroup, Bundle)`
-- **Description**: Inflates the `fragment_drawing.xml` layout.
+- **Description**: Inflates `fragment_drawing.xml`.
 
 ### `onViewCreated(View, Bundle)`
-- **Description**: Implements the touch listener for the canvas. It handles `ACTION_MOVE` for real-time drawing feedback and `ACTION_UP` to finalize the coordinates of the first and then the second vector. Once both vectors are drawn, it enables navigation to the addition screen.
+- **Description**: Wires the `swSnapToGrid` switch, touch drawing (converted via `screenToMathX/Y` and `snapCoordinate`), endpoint dragging delegation once both vectors are drawn, **Reset**, **Coordinates**, and **Next: Addition** (passing `x1`, `y1`, `x2`, `y2`, and `snapToGrid`).
+
+### `resetDrawing()`
+- **Description**: Clears both vectors, resets the canvas zoom and drawing counter, disables endpoint dragging, and restores the initial instruction state.
+
+### `updateUiForDrawingState()`
+- **Description**: Synchronizes instruction text, drag hint visibility, **Reset** enabled state, **Next** visibility, and canvas endpoint dragging with the number of drawn vectors (`0`, `1`, or `2`).
+
+### `showManualCoordinatesDialog()`
+- **Description**: Opens a `MaterialAlertDialogBuilder` with `dialog_manual_coordinates.xml`, pre-fills existing coordinates, validates numeric input (`.` or `,`) and non-zero vectors, applies the vectors, and calls `autoScale()`.

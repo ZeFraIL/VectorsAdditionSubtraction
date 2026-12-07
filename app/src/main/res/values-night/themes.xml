@@ -1,7 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.VectorsAdditionSubtraction" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
-    </style>
+    <!-- Inherits dark color resources automatically from values-night/colors.xml -->
+    <style name="Theme.VectorsAdditionSubtraction" parent="Base.Theme.VectorsAdditionSubtraction" />
 </resources>

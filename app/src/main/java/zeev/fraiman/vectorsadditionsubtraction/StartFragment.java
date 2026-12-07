@@ -28,7 +28,8 @@ public class StartFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         tvTimer = view.findViewById(R.id.tvTimer);
-        view.findViewById(R.id.btnStart).setOnClickListener(v -> navigateToDrawing());
+        view.findViewById(R.id.btnStart).setOnClickListener(v -> navigateTo(R.id.action_start_to_drawing));
+        view.findViewById(R.id.btnPractice).setOnClickListener(v -> navigateTo(R.id.action_start_to_practice));
 
         timer = new CountDownTimer(7000, 1000) {
             @Override
@@ -38,15 +39,15 @@ public class StartFragment extends Fragment {
 
             @Override
             public void onFinish() {
-                navigateToDrawing();
+                navigateTo(R.id.action_start_to_drawing);
             }
         }.start();
     }
 
-    private void navigateToDrawing() {
+    private void navigateTo(int actionId) {
         if (timer != null) timer.cancel();
         if (isAdded()) {
-            Navigation.findNavController(requireView()).navigate(R.id.action_start_to_drawing);
+            Navigation.findNavController(requireView()).navigate(actionId);
         }
     }
 

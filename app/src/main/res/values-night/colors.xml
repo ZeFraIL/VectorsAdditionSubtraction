@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- EdTech Material 3 Brand Palette (Dark) -->
+    <color name="edtech_primary">#818CF8</color>
+    <color name="edtech_on_primary">#1E1B4B</color>
+    <color name="edtech_primary_container">#312E81</color>
+    <color name="edtech_on_primary_container">#E0E7FF</color>
+
+    <color name="edtech_secondary">#38BDF8</color>
+    <color name="edtech_on_secondary">#082F49</color>
+    <color name="edtech_secondary_container">#0C4A6E</color>
+    <color name="edtech_on_secondary_container">#E0F2FE</color>
+
+    <color name="edtech_tertiary">#FBBF24</color>
+    <color name="edtech_on_tertiary">#451A03</color>
+    <color name="edtech_tertiary_container">#78350F</color>
+    <color name="edtech_on_tertiary_container">#FEF3C7</color>
+
+    <color name="edtech_background">#0F172A</color>
+    <color name="edtech_surface">#1E293B</color>
+    <color name="edtech_surface_variant">#26334D</color>
+    <color name="edtech_on_surface">#F1F5F9</color>
+    <color name="edtech_on_surface_variant">#94A3B8</color>
+    <color name="edtech_outline">#475569</color>
+    <color name="edtech_outline_variant">#334155</color>
+
+    <!-- Splash & Hero Gradient -->
+    <color name="splash_grad_start">#1E1B4B</color>
+    <color name="splash_grad_center">#312E81</color>
+    <color name="splash_grad_end">#0C4A6E</color>
+
+    <!-- Coordinate Canvas Palette -->
+    <color name="canvas_background">#162033</color>
+    <color name="canvas_grid_minor">#202D45</color>
+    <color name="canvas_grid_major">#2F4161</color>
+    <color name="canvas_axis">#94A3B8</color>
+    <color name="canvas_origin">#F8FAFC</color>
+    <color name="canvas_label_bg">#EB1E293B</color>
+
+    <!-- Harmonized Vector Colors (Dark Mode Bright) -->
+    <color name="vector_1_color">#60A5FA</color>
+    <color name="vector_2_color">#F87171</color>
+    <color name="vector_sum_color">#34D399</color>
+    <color name="vector_diff_color">#E879F9</color>
+
+    <color name="vector_sum_tint">#064E3B</color>
+    <color name="vector_diff_tint">#701A75</color>
+    <color name="loading_scrim">#CC0F172A</color>
+</resources>

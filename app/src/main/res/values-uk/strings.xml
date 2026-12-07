@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name">Майстер Векторів</string>
+
+    <!-- Start Screen -->
+    <string name="title_vectors_addition_subtraction">Додавання та віднімання векторів</string>
+    <string name="subtitle_learn_by_visualizing">Навчайтеся за допомогою візуалізації</string>
+    <string name="btn_start_now">Почати зараз</string>
+    <string name="timer_auto_starting">Автозапуск через %1$d…</string>
+
+    <!-- Drawing Screen -->
+    <string name="instr_draw_vectors">Намалюйте два вектори з центральної точки</string>
+    <string name="instr_draw_second">Тепер намалюйте другий вектор</string>
+    <string name="instr_both_drawn">Обидва вектори намальовано! Натисніть «Далі».</string>
+    <string name="btn_next_addition">Далі: Додавання</string>
+
+    <!-- Addition Screen -->
+    <string name="title_vector_addition">Додавання векторів</string>
+    <string name="formula_addition">Формула: R = (x1 + x2, y1 + y2)</string>
+    <string name="btn_next_subtraction">Далі: Віднімання</string>
+    <string name="result_addition_format">Результат: (%.1f + %.1f, %.1f + %.1f) = (%.1f, %.1f)\nДовжина: %.2f</string>
+
+    <!-- Subtraction Screen -->
+    <string name="title_vector_subtraction">Віднімання векторів</string>
+    <string name="formula_subtraction">Формула: D = (x1 - x2, y1 - y2)</string>
+    <string name="btn_next_summary">Далі: Підсумок</string>
+    <string name="result_subtraction_format">Результат: (%.1f - %.1f, %.1f - %.1f) = (%.1f, %.1f)\nДовжина: %.2f</string>
+
+    <!-- Summary Screen -->
+    <string name="title_summary_overview">Загальний огляд</string>
+    <string name="legend_v1_v2">Синій: Вектор 1 | Червоний: Вектор 2</string>
+    <string name="legend_results">Зелений: Додавання | Пурпуровий: Віднімання</string>
+    <string name="btn_save_to_database">Зберегти в базу даних</string>
+    <string name="btn_restart">Почати спочатку</string>
+    <string name="btn_view_history">Історія</string>
+    <string name="msg_records_saved">Записи успішно збережено!</string>
+    <string name="msg_please_wait">Будь ласка, зачекайте…</string>
+
+    <!-- History Screen -->
+    <string name="title_saved_calculations">Збережені обчислення</string>
+    <string name="msg_no_records">Записів ще немає</string>
+    <string name="history_v1_v2">V1:(%.1f, %.1f) V2:(%.1f, %.1f)</string>
+    <string name="history_result">Результат: (%.1f, %.1f)</string>
+    <string name="history_length">Довжина: %.2f</string>
+
+    <!-- Helper Lines Switches -->
+    <string name="switch_projections">Проєкції</string>
+    <string name="switch_construction">Побудова</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_logo_desc">Логотип застосунку</string>
+
+    <!-- Language Selection Screen -->
+    <string name="title_select_language">Виберіть мову інтерфейсу</string>
+    <string name="subtitle_select_language">Оберіть бажану мову</string>
+    <string name="timer_language_remaining">Перехід через %1$d сек…</string>
+    <string name="btn_continue">Продовжити</string>
+
+    <!-- Interactive Canvas & Manual Input -->
+    <string name="btn_reset_vectors">Скинути</string>
+    <string name="btn_manual_input">Координати</string>
+    <string name="switch_snap_grid">По сітці</string>
+    <string name="dialog_manual_title">Введення координат векторів</string>
+    <string name="label_vector_1">Вектор 1 (Синій)</string>
+    <string name="label_vector_2">Вектор 2 (Червоний)</string>
+    <string name="btn_apply">Застосувати</string>
+    <string name="btn_cancel">Скасувати</string>
+    <string name="err_invalid_number">Введіть коректні числа</string>
+    <string name="err_zero_vector">Вектор не може бути (0, 0)</string>
+    <string name="hint_drag_vectors">Тягніть кінці v₁ або v₂ прямо на графіку</string>
+    <string name="label_grid_step">Сітка: %1$s</string>
+
+    <!-- Vector Analytics & Polar Form -->
+    <string name="btn_vector_analytics">Аналіз</string>
+    <string name="title_vector_analytics">Аналіз векторів</string>
+    <string name="analytics_section_relation">Кут і розташування</string>
+    <string name="analytics_section_products">Добутки та проєкція</string>
+    <string name="analytics_section_polar">Полярна форма та одиничні вектори</string>
+    <string name="label_angle_between">Кут θ</string>
+    <string name="label_dot_product">Скалярний (v₁·v₂)</string>
+    <string name="label_parallelogram_area">Площа парал. |v₁×v₂|</string>
+    <string name="label_scalar_projection">Проєкція v₁ на v₂</string>
+    <string name="relation_orthogonal">Перпендикулярні (⊥)</string>
+    <string name="relation_collinear_same">Колінеарні (співнапр.)</string>
+    <string name="relation_collinear_opposite">Колінеарні (протил.)</string>
+    <string name="relation_acute">Гострий кут</string>
+    <string name="relation_obtuse">Тупий кут</string>
+    <string name="angle_deg_rad_format">%1$.1f° (%2$.2f рад)</string>
+    <string name="analytics_chip_summary">θ = %1$.1f°  •  v₁·v₂ = %2$.1f</string>
+    <string name="polar_result_line">Кут: %1$.1f° (%2$.2f рад)  •  θ = %3$.1f°</string>
+    <string name="btn_close">Закрити</string>
+
+    <!-- History 2.0 & Sharing -->
+    <string name="btn_share_chart">Поділитися</string>
+    <string name="btn_export_csv">Експорт CSV</string>
+    <string name="btn_clear_all">Очистити все</string>
+    <string name="filter_all">Усі</string>
+    <string name="filter_addition">Додавання</string>
+    <string name="filter_subtraction">Віднімання</string>
+    <string name="history_count_format">Записів: %1$d</string>
+    <string name="msg_record_deleted">Запис видалено</string>
+    <string name="btn_undo">Скасувати</string>
+    <string name="dialog_clear_history_title">Очистити всю історію?</string>
+    <string name="dialog_clear_history_message">Усі збережені обчислення векторів будуть видалені назавжди.</string>
+    <string name="msg_history_cleared">Історію очищено</string>
+    <string name="hint_history_actions">Натисніть, щоб відкрити на графіку • Свайп для видалення</string>
+    <string name="share_chooser_title">Поділитися розрахунком</string>
+    <string name="export_chooser_title">Експорт історії (CSV)</string>
+    <string name="err_share_failed">Не вдалося підготувати файл для надсилання</string>
+    <string name="cd_share_record">Поділитися записом</string>
+    <string name="cd_delete_record">Видалити запис</string>
+
+    <!-- Practice / Quiz Mode -->
+    <string name="btn_practice_mode">Тренажер</string>
+    <string name="title_practice_mode">Тренажер векторів</string>
+    <string name="diff_easy">Легкий</string>
+    <string name="diff_medium">Середній</string>
+    <string name="diff_hard">Складний</string>
+    <string name="practice_prompt_format">Знайдіть %1$s</string>
+    <string name="practice_given_format">v₁ = (%1$d, %2$d)  •  v₂ = (%3$d, %4$d)</string>
+    <string name="practice_hint_draw_or_type">Намалюйте відповідь на сітці або введіть (x, y)</string>
+    <string name="btn_check_answer">Перевірити</string>
+    <string name="btn_next_task">Наступна задача</string>
+    <string name="btn_hint">Підказка</string>
+    <string name="practice_score_format">Рахунок: %1$d/%2$d</string>
+    <string name="practice_streak_format">Серія: %1$d (Рекорд: %2$d)</string>
+    <string name="practice_feedback_correct">Правильно! %1$s = (%2$d, %3$d)</string>
+    <string name="practice_feedback_wrong">Ваша відповідь: (%1$.1f, %2$.1f) • Правильно: (%3$d, %4$d)</string>
+    <string name="err_no_answer_yet">Спочатку намалюйте вектор або введіть координати</string>
+    <string name="hint_construction_shown">Підказка: подивіться на пунктирну побудову!</string>
+</resources>

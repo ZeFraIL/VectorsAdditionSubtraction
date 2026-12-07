@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name">מאסטר הווקטורים</string>
+
+    <!-- Start Screen -->
+    <string name="title_vectors_addition_subtraction">חיבור וחיסור וקטורים</string>
+    <string name="subtitle_learn_by_visualizing">לומדים באמצעות המחשה</string>
+    <string name="btn_start_now">התחל עכשיו</string>
+    <string name="timer_auto_starting">התחלה אוטומטית בעוד %1$d…</string>
+
+    <!-- Drawing Screen -->
+    <string name="instr_draw_vectors">צייר שני וקטורים מנקודת המרכז</string>
+    <string name="instr_draw_second">עכשיו צייר את הווקטור השני</string>
+    <string name="instr_both_drawn">שני הווקטורים צוירו! לחץ על הבא.</string>
+    <string name="btn_next_addition">הבא: חיבור</string>
+
+    <!-- Addition Screen -->
+    <string name="title_vector_addition">חיבור וקטורים</string>
+    <string name="formula_addition">נוסחה: R = (x1 + x2, y1 + y2)</string>
+    <string name="btn_next_subtraction">הבא: חיסור</string>
+    <string name="result_addition_format">תוצאה: (%.1f + %.1f, %.1f + %.1f) = (%.1f, %.1f)\nאורך: %.2f</string>
+
+    <!-- Subtraction Screen -->
+    <string name="title_vector_subtraction">חיסור וקטורים</string>
+    <string name="formula_subtraction">נוסחה: D = (x1 - x2, y1 - y2)</string>
+    <string name="btn_next_summary">הבא: סיכום</string>
+    <string name="result_subtraction_format">תוצאה: (%.1f - %.1f, %.1f - %.1f) = (%.1f, %.1f)\nאורך: %.2f</string>
+
+    <!-- Summary Screen -->
+    <string name="title_summary_overview">סקירת סיכום</string>
+    <string name="legend_v1_v2">כחול: וקטור 1 | אדום: וקטור 2</string>
+    <string name="legend_results">ירוק: חיבור | מגנטה: חיסור</string>
+    <string name="btn_save_to_database">שמור במסד הנתונים</string>
+    <string name="btn_restart">התחל מחדש</string>
+    <string name="btn_view_history">היסטוריה</string>
+    <string name="msg_records_saved">הרשומות נשמרו בהצלחה!</string>
+    <string name="msg_please_wait">אנא המתן…</string>
+
+    <!-- History Screen -->
+    <string name="title_saved_calculations">חישובים שמורים</string>
+    <string name="msg_no_records">אין רשומות עדיין</string>
+    <string name="history_v1_v2">V1:(%.1f, %.1f) V2:(%.1f, %.1f)</string>
+    <string name="history_result">תוצאה: (%.1f, %.1f)</string>
+    <string name="history_length">אורך: %.2f</string>
+
+    <!-- Helper Lines Switches -->
+    <string name="switch_projections">היטלים</string>
+    <string name="switch_construction">בנייה</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_logo_desc">לוגו האפליקציה</string>
+
+    <!-- Language Selection Screen -->
+    <string name="title_select_language">בחר שפת ממשק</string>
+    <string name="subtitle_select_language">בחר את השפה המועדפת עליך</string>
+    <string name="timer_language_remaining">ממשיך בעוד %1$d שנ׳…</string>
+    <string name="btn_continue">המשך</string>
+
+    <!-- Interactive Canvas & Manual Input -->
+    <string name="btn_reset_vectors">איפוס</string>
+    <string name="btn_manual_input">קואורדינטות</string>
+    <string name="switch_snap_grid">הצמד לרשת</string>
+    <string name="dialog_manual_title">הזן קואורדינטות וקטורים</string>
+    <string name="label_vector_1">וקטור 1 (כחול)</string>
+    <string name="label_vector_2">וקטור 2 (אדום)</string>
+    <string name="btn_apply">החל</string>
+    <string name="btn_cancel">ביטול</string>
+    <string name="err_invalid_number">אנא הזן מספרים תקינים</string>
+    <string name="err_zero_vector">וקטור לא יכול להיות (0, 0)</string>
+    <string name="hint_drag_vectors">גרור את קצות v₁ או v₂ לעדכון חי</string>
+    <string name="label_grid_step">רשת: %1$s</string>
+
+    <!-- Vector Analytics & Polar Form -->
+    <string name="btn_vector_analytics">ניתוח</string>
+    <string name="title_vector_analytics">ניתוח וקטורים</string>
+    <string name="analytics_section_relation">זווית ויחס</string>
+    <string name="analytics_section_products">מכפלות והיטל</string>
+    <string name="analytics_section_polar">צורה קוטבית ווקטורי יחידה</string>
+    <string name="label_angle_between">זווית θ</string>
+    <string name="label_dot_product">מכפלה סקלרית (v₁·v₂)</string>
+    <string name="label_parallelogram_area">שטח מקבילית |v₁×v₂|</string>
+    <string name="label_scalar_projection">היטל v₁ על v₂</string>
+    <string name="relation_orthogonal">מאונכים (⊥)</string>
+    <string name="relation_collinear_same">קולינאריים (אותו כיוון)</string>
+    <string name="relation_collinear_opposite">קולינאריים (כיוון הפוך)</string>
+    <string name="relation_acute">זווית חדה</string>
+    <string name="relation_obtuse">זווית קהה</string>
+    <string name="angle_deg_rad_format">%1$.1f° (%2$.2f rad)</string>
+    <string name="analytics_chip_summary">θ = %1$.1f°  •  v₁·v₂ = %2$.1f</string>
+    <string name="polar_result_line">זווית: %1$.1f° (%2$.2f rad)  •  θ = %3$.1f°</string>
+    <string name="btn_close">סגור</string>
+
+    <!-- History 2.0 & Sharing -->
+    <string name="btn_share_chart">שתף</string>
+    <string name="btn_export_csv">ייצוא CSV</string>
+    <string name="btn_clear_all">נקה הכל</string>
+    <string name="filter_all">הכל</string>
+    <string name="filter_addition">חיבור</string>
+    <string name="filter_subtraction">חיסור</string>
+    <string name="history_count_format">%1$d שמורים</string>
+    <string name="msg_record_deleted">הרשומה נמחקה</string>
+    <string name="btn_undo">בטל</string>
+    <string name="dialog_clear_history_title">לנקות את כל ההיסטוריה?</string>
+    <string name="dialog_clear_history_message">כל חישובי הווקטורים השמורים יימחקו לצמיתות.</string>
+    <string name="msg_history_cleared">ההיסטוריה נוקתה</string>
+    <string name="hint_history_actions">הקש לפתיחה בגרף • החלק למחיקה</string>
+    <string name="share_chooser_title">שתף חישוב וקטורים</string>
+    <string name="export_chooser_title">ייצוא היסטוריה (CSV)</string>
+    <string name="err_share_failed">לא ניתן להכין את הקובץ לשיתוף</string>
+    <string name="cd_share_record">שתף רשומה</string>
+    <string name="cd_delete_record">מחק רשומה</string>
+
+    <!-- Practice / Quiz Mode -->
+    <string name="btn_practice_mode">מצב תרגול</string>
+    <string name="title_practice_mode">תרגול וקטורים</string>
+    <string name="diff_easy">קל</string>
+    <string name="diff_medium">בינוני</string>
+    <string name="diff_hard">קשה</string>
+    <string name="practice_prompt_format">מצא את %1$s</string>
+    <string name="practice_given_format">v₁ = (%1$d, %2$d)  •  v₂ = (%3$d, %4$d)</string>
+    <string name="practice_hint_draw_or_type">צייר את התשובה על הרשת או הזן (x, y)</string>
+    <string name="btn_check_answer">בדוק תשובה</string>
+    <string name="btn_next_task">שאלה הבאה</string>
+    <string name="btn_hint">רמז</string>
+    <string name="practice_score_format">ניקוד: %1$d/%2$d</string>
+    <string name="practice_streak_format">רצף: %1$d (שיא: %2$d)</string>
+    <string name="practice_feedback_correct">נכון! %1$s = (%2$d, %3$d)</string>
+    <string name="practice_feedback_wrong">תשובתך: (%1$.1f, %2$.1f) • נכון: (%3$d, %4$d)</string>
+    <string name="err_no_answer_yet">תחילה צייר וקטור או הזן קואורדינטות</string>
+    <string name="hint_construction_shown">רמז: עקוב אחר קווי הבנייה המקווקווים!</string>
+</resources>

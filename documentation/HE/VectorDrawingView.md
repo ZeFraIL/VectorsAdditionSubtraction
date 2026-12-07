@@ -1,47 +1,25 @@
 # VectorDrawingView
 
 ## תיאור
-`VectorDrawingView` הוא רכיב תצוגה מותאם אישית (Custom View) באנדרואיד המיועד לרינדור גרפיקה וקטורית על קנבס. הוא מנהל את הוויזואליזציה של מערכת הצירים, וקטורי הקלט, וקטורי התוצאה וקווי עזר לימודיים (היטלים ומקבילית/משולש בנייה). הרכיב תומך במשוב בזמן אמת בזמן הציור, אנימציות חלקות ושינוי קנה מידה אוטומטי.
+`VectorDrawingView` היא תצוגת `View` מותאמת אישית המרנדרת את מישור הצירים המתמטי האינטראקטיבי במסכי הציור, החיבור, החיסור, הסיכום והתרגול. היא כוללת **רשת אדפטיבית 1–2–5** עם תגית צעד רשת חיה, **הצמדה לרשת**, **קנה מידה אוטומטי דו-כיווני (`autoScale`)**, **גרירת קצוות חיה** עם ידיות מגע זוהרות, **קשת זווית $\theta$** עם זיהוי אוטומטי של **זווית ישרה (`∟`)**, קווי היטל ובנייה, ורינדור רמזים ותשובות משתמש במצב תרגול.
 
-## מתודות
-### `VectorDrawingView(Context, AttributeSet)` (בנאי)
-- **תיאור**: מאתחל את התצוגה וקורא למתודה `init()` להגדרת כלי הציור.
+## ממשקים
+### `OnVectorsChangedListener`
+- `onVectorsChanged(float x1, float y1, float x2, float y2)` — מופעל בזמן אמת כשהמשתמש גורר את ראשי `v₁` או `v₂`.
 
-### `init()`
-- **תיאור**: מגדיר אובייקטי `Paint` שונים המשמשים לציור קווי רשת, וקטורים בצבעים שונים וקווי עזר מקווקווים.
+## מתודות ציבוריות מרכזיות
+- `setVectors(float x1, float y1, float x2, float y2)` / `setTempVector(float tx, float ty)` / `resetCanvas()`
+- `setResult(float rx, float ry)` / `setResult2(float rx2, float ry2)` / `clearResult()`
+- `setSnapToGrid(boolean)` / `snapCoordinate(float)` / `getGridStepMath()`
+- `setEndpointDraggingEnabled(boolean)` / `setOnVectorsChangedListener(OnVectorsChangedListener)`
+- `screenToMathX(float)` / `screenToMathY(float)` / `autoScale()`
+- `setShowProjections(boolean)` / `setShowConstruction(boolean)` / `setShowAngle(boolean)` / `setIsSubtraction(boolean)` / `setAnimationProgress(float)`
+- `setUserAnswer(float ux, float uy, Boolean isCorrect)` / `clearUserAnswer()` / `setPracticeHint(PracticeEngine.Operation)`
 
-### `setVectors(float x1, float y1, float x2, float y2)`
-- **תיאור**: מגדיר את נקודות הקצה של שני וקטורי הקלט הראשיים ומפעיל ציור מחדש.
-
-### `setTempVector(float tx, float ty)`
-- **תיאור**: מגדיר קואורדינטות עבור וקטור זמני "חי" המצויר על ידי המשתמש.
-
-### `autoScale()`
-- **תיאור**: מחשב את מקדם קנה המידה האופטימלי כדי להבטיח שכל הוקטורים הפעילים והתוצאות שלהם ייראו על המסך עם שוליים בטוחים.
-
-### `setResult(float rx, float ry)`
-- **תיאור**: מגדיר קואורדינטות עבור וקטור התוצאה הראשי (למשל, הסכום) ומאפשר את הצגתו.
-
-### `setResult2(float rx2, float ry2)`
-- **תיאור**: מגדיר קואורדינטות עבור וקטור תוצאה משני (למשל, ההפרש) המשמש בתצוגת הסיכום.
-
-### `setIsSubtraction(boolean isSubtraction)`
-- **תיאור**: מחליף את מצב הוויזואליזציה בין חיבור לחיסור, מה שמשפיע על אופן ציור קווי הבנייה.
-
-### `setShowProjections(boolean show)`
-- **תיאור**: מאפשר או מבטל את ציור קווי ההיטל המקווקווים לצירים X ו-Y.
-
-### `setShowConstruction(boolean show)`
-- **תיאור**: מאפשר או מבטל את ציור קווי הבנייה הגיאומטריים (כללי מקבילית או משולש).
-
-### `setAnimationProgress(float progress)`
-- **תיאור**: מגדיר את ההתקדמות הנוכחית (0.0 עד 1.0) של אנימציית בניית הוקטור.
-
-### `onDraw(Canvas canvas)`
-- **תיאור**: מתודת הרינדור המרכזית. מחילה טרנספורמציות (הזזה, קנה מידה), מציירת את רשת הצירים, נקודת הראשית ואת כל הוקטורים וקווי העזר.
-
-### `drawProjections(Canvas, float, float, int)`
-- **תיאור**: מתודת עזר לציור קווים מקווקווים מקצה הוקטור לצירים בצבע ספציפי.
-
-### `drawArrow(Canvas, float, float, float, float, Paint)`
-- **תיאור**: מתודת עזר לציור וקטור כקו עם ראש חץ בנקודת היעד.
+## שכבות רינדור (`onDraw`)
+1. רקע קנבס מותאם ערכת נושא ורשת אדפטיבית 1–2–5 (`drawGrid`).
+2. צירי `X` / `Y` עם חיצים ותוויות.
+3. היטלים אופציונליים על הצירים וקווי בנייה מקווקווים של מקבילית / וקטור נגדי.
+4. קשת זווית $\theta$ או ריבוע זווית ישרה `∟` עם תגית מעלות (`drawAngleBetweenVectors`), וכן רמזי בנייה במצב תרגול (`drawPracticeConstructionHint`).
+5. `v₁`, `v₂` (עם ידיות גרירה), וקטור תצוגה מקדימה, וקטורי תוצאה `R`/`D`, ווקטור תשובת משתמש במצב תרגול (`?` / `✓` / `✗`).
+6. סמן ראשית ותגית צעד הרשת בפינה השמאלית התחתונה (`drawGridScaleChip`).

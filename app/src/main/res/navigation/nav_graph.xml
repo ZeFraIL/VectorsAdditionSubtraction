@@ -13,6 +13,9 @@
         <action
             android:id="@+id/action_start_to_drawing"
             app:destination="@id/drawingFragment" />
+        <action
+            android:id="@+id/action_start_to_practice"
+            app:destination="@id/practiceFragment" />
     </fragment>
 
     <fragment
@@ -64,6 +67,16 @@
         android:id="@+id/historyFragment"
         android:name="zeev.fraiman.vectorsadditionsubtraction.HistoryFragment"
         android:label="History"
-        tools:layout="@layout/fragment_history" />
+        tools:layout="@layout/fragment_history">
+        <action
+            android:id="@+id/action_history_to_summary"
+            app:destination="@id/summaryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/practiceFragment"
+        android:name="zeev.fraiman.vectorsadditionsubtraction.PracticeFragment"
+        android:label="Practice"
+        tools:layout="@layout/fragment_practice" />
 
 </navigation>

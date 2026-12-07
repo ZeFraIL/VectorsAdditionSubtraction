@@ -1,20 +1,23 @@
 # DatabaseHelper
 
 ## Description
-`DatabaseHelper` is a utility class that manages the application's local SQLite database. It handles table creation, database versioning, and provides methods for inserting new vector records and retrieving all saved records for the history view.
+`DatabaseHelper` extends `SQLiteOpenHelper` to manage the local `vectors.db` SQLite database (`records` table), supporting insertion, filtered queries, single-record deletion, exact-ID restoration for Undo, and full table clearing.
 
 ## Methods
-### `DatabaseHelper(Context context)` (Constructor)
-- **Description**: Initializes the helper with the database name and version.
+### `onCreate(SQLiteDatabase)` / `onUpgrade(SQLiteDatabase, int, int)`
+- **Description**: Creates and upgrades the `records` schema (`id`, `x1`, `y1`, `x2`, `y2`, `operation`, `resultX`, `resultY`, `length`).
 
-### `onCreate(SQLiteDatabase db)`
-- **Description**: Called when the database is created for the first time. It executes the SQL command to create the `records` table with columns for vector coordinates, operation type, result, and length.
+### `insertRecord(float, float, float, float, String, float, float, double)`
+- **Description**: Inserts a new vector calculation and returns its row ID.
 
-### `onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion)`
-- **Description**: Handles database schema updates. Currently drops the existing table and recreates it.
+### `restoreRecord(VectorRecord)`
+- **Description**: Re-inserts a deleted record with its original `id` (`CONFLICT_REPLACE`) so Undo preserves chronological order.
 
-### `insertRecord(...)`
-- **Description**: Inserts a new vector calculation into the database. This method is typically executed on a background thread.
+### `deleteRecord(int)`
+- **Description**: Deletes a single record by `id`.
 
-### `getAllRecords()`
-- **Description**: Queries the database and returns a list of all `VectorRecord` objects, ordered by ID in descending order.
+### `clearAllRecords()`
+- **Description**: Removes all saved calculations from the `records` table.
+
+### `getAllRecords()` / `getRecordsByOperation(String)`
+- **Description**: Queries all records or filters by `"Addition"` / `"Subtraction"`, ordered newest-first (`id DESC`).

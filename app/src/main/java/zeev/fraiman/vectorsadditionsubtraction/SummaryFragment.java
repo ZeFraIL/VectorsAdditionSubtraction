@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -22,8 +23,12 @@ public class SummaryFragment extends Fragment {
 
     private VectorDrawingView vectorView;
     private float x1, y1, x2, y2;
+    private boolean snapToGrid = false;
+    private boolean initializedFromArgs = false;
     private DatabaseHelper db;
     private LinearLayout loadingLayout;
+    private TextView tvAnalyticsSummary;
+    private TextView tvRelationBadge;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Nullable
@@ -38,45 +43,83 @@ public class SummaryFragment extends Fragment {
 
         vectorView = view.findViewById(R.id.vectorView);
         MaterialButton btnSave = view.findViewById(R.id.btnSave);
+        MaterialButton btnShare = view.findViewById(R.id.btnShare);
         MaterialButton btnRestart = view.findViewById(R.id.btnRestart);
         MaterialButton btnHistory = view.findViewById(R.id.btnHistory);
         loadingLayout = view.findViewById(R.id.loadingLayout);
+        tvAnalyticsSummary = view.findViewById(R.id.tvAnalyticsSummary);
+        tvRelationBadge = view.findViewById(R.id.tvRelationBadge);
+        View analyticsStrip = view.findViewById(R.id.analyticsStrip);
         db = new DatabaseHelper(getContext());
+
+        btnShare.setOnClickListener(v ->
+                VectorShareHelper.shareCanvasSnapshot(requireContext(), vectorView, x1, y1, x2, y2));
 
         MaterialSwitch swProjections = view.findViewById(R.id.swProjections);
         MaterialSwitch swConstruction = view.findViewById(R.id.swConstruction);
+        MaterialSwitch swSnapToGrid = view.findViewById(R.id.swSnapToGrid);
 
-        swProjections.setOnCheckedChangeListener((btn, isChecked) -> vectorView.setShowProjections(isChecked));
-        swConstruction.setOnCheckedChangeListener((btn, isChecked) -> vectorView.setShowConstruction(isChecked));
-
-        if (getArguments() != null) {
+        if (!initializedFromArgs && getArguments() != null) {
             x1 = getArguments().getFloat("x1");
             y1 = getArguments().getFloat("y1");
             x2 = getArguments().getFloat("x2");
             y2 = getArguments().getFloat("y2");
+            snapToGrid = getArguments().getBoolean("snapToGrid", false);
+            initializedFromArgs = true;
         }
+
+        swSnapToGrid.setChecked(snapToGrid);
+        vectorView.setSnapToGrid(snapToGrid);
+
+        swProjections.setOnCheckedChangeListener((btn, isChecked) -> vectorView.setShowProjections(isChecked));
+        swConstruction.setOnCheckedChangeListener((btn, isChecked) -> vectorView.setShowConstruction(isChecked));
+        swSnapToGrid.setOnCheckedChangeListener((btn, isChecked) -> {
+            snapToGrid = isChecked;
+            vectorView.setSnapToGrid(isChecked);
+        });
 
         vectorView.setIsSubtraction(false);
         vectorView.setVectors(x1, y1, x2, y2);
         vectorView.setResult(x1 + x2, y1 + y2);
         vectorView.setResult2(x1 - x2, y1 - y2);
-        vectorView.post(() -> vectorView.autoScale());
+        vectorView.setEndpointDraggingEnabled(true);
+        vectorView.post(vectorView::autoScale);
+        updateLiveAnalyticsStrip();
+
+        analyticsStrip.setOnClickListener(v ->
+                VectorAnalyticsSheet.show(requireContext(), x1, y1, x2, y2));
+
+        vectorView.setOnVectorsChangedListener((nx1, ny1, nx2, ny2) -> {
+            x1 = nx1;
+            y1 = ny1;
+            x2 = nx2;
+            y2 = ny2;
+            vectorView.setResult(x1 + x2, y1 + y2);
+            vectorView.setResult2(x1 - x2, y1 - y2);
+            updateLiveAnalyticsStrip();
+            btnSave.setEnabled(true);
+        });
 
         btnSave.setOnClickListener(v -> {
             loadingLayout.setVisibility(View.VISIBLE);
+            final float saveX1 = x1;
+            final float saveY1 = y1;
+            final float saveX2 = x2;
+            final float saveY2 = y2;
             executor.execute(() -> {
-                float sumX = x1 + x2;
-                float sumY = y1 + y2;
-                double sumLen = Math.sqrt(sumX * sumX + sumY * sumY);
-                db.insertRecord(x1, y1, x2, y2, "Addition", sumX, sumY, sumLen);
+                float sumX = saveX1 + saveX2;
+                float sumY = saveY1 + saveY2;
+                double sumLen = VectorMath.magnitude(sumX, sumY);
+                db.insertRecord(saveX1, saveY1, saveX2, saveY2, "Addition", sumX, sumY, sumLen);
 
-                float diffX = x1 - x2;
-                float diffY = y1 - y2;
-                double diffLen = Math.sqrt(diffX * diffX + diffY * diffY);
-                db.insertRecord(x1, y1, x2, y2, "Subtraction", diffX, diffY, diffLen);
+                float diffX = saveX1 - saveX2;
+                float diffY = saveY1 - saveY2;
+                double diffLen = VectorMath.magnitude(diffX, diffY);
+                db.insertRecord(saveX1, saveY1, saveX2, saveY2, "Subtraction", diffX, diffY, diffLen);
 
                 if (getActivity() != null) {
                     getActivity().runOnUiThread(() -> {
+                        if (!isAdded()) return;
                         loadingLayout.setVisibility(View.GONE);
                         Toast.makeText(getContext(), R.string.msg_records_saved, Toast.LENGTH_SHORT).show();
                         btnSave.setEnabled(false);
@@ -88,6 +131,15 @@ public class SummaryFragment extends Fragment {
         btnRestart.setOnClickListener(v -> Navigation.findNavController(view).navigate(R.id.action_summary_to_drawing));
 
         btnHistory.setOnClickListener(v -> Navigation.findNavController(view).navigate(R.id.action_summary_to_history));
+    }
+
+    private void updateLiveAnalyticsStrip() {
+        if (!isAdded()) return;
+        double angleDeg = VectorMath.angleBetweenDegrees(x1, y1, x2, y2);
+        double dot = VectorMath.dotProduct(x1, y1, x2, y2);
+        VectorMath.Relation relation = VectorMath.classifyRelation(x1, y1, x2, y2);
+        tvAnalyticsSummary.setText(getString(R.string.analytics_chip_summary, angleDeg, dot));
+        VectorAnalyticsSheet.applyRelationBadge(requireContext(), tvRelationBadge, relation);
     }
 
     @Override
