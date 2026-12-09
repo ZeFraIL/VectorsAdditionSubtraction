@@ -23,6 +23,8 @@
    * Dostępny ze `StartFragment` z 3 poziomami trudności (**Łatwy**, **Średni**, **Trudny**, w tym odwrócone odejmowanie `v₂ − v₁`).
    * Dwukierunkowa synchronizacja odpowiedzi: rysuj wektor odpowiedzi na siatce lub wpisz współrzędne `(x, y)`.
    * Oferuje wizualne **przerywane wskazówki konstrukcyjne**, natychmiastowe porównanie wektora oczekiwanego z odpowiedzią użytkownika, wynik na żywo i zapisywaną **najlepszą serię (Best Streak)** w `SharedPreferences`.
+9. **Górny pasek nawigacji i menu główne**:
+   * Kompaktowy `MaterialToolbar` w `MainActivity` zsynchronizowany z `NavController` (zlokalizowane tytuły i przycisk wstecz) oraz pogrupowane menu (`menu_main.xml`) z szybkim przejściem do **Rysowania wektorów**, **Trybu treningu** i **Historii**, podmenu pojedynczego wyboru do zmiany **Języka interfejsu** w locie (z zachowaniem stosu nawigacji przez `FragmentContainerView`) oraz opcją **Zakończ** z oknem potwierdzenia (`finishAffinity()`).
 
 ## Architektura techniczna
 * **Język**: Java 11 (czysta Java, XML Views, Material 3).

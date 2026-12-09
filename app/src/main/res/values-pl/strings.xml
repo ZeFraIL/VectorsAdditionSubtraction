@@ -127,4 +127,14 @@
     <string name="practice_feedback_wrong">Twoja odp.: (%1$.1f, %2$.1f) • Poprawnie: (%3$d, %4$d)</string>
     <string name="err_no_answer_yet">Najpierw narysuj wektor lub wpisz współrzędne</string>
     <string name="hint_construction_shown">Podpowiedź: zobacz przerywane linie konstrukcyjne!</string>
+
+    <!-- Main Menu & Exit Dialog -->
+    <string name="menu_drawing">Rysowanie wektorów</string>
+    <string name="menu_practice">Tryb treningu</string>
+    <string name="menu_history">Historia</string>
+    <string name="menu_language">Język interfejsu</string>
+    <string name="menu_exit">Zakończ</string>
+    <string name="dialog_exit_title">Zakończyć działanie aplikacji?</string>
+    <string name="dialog_exit_message">Czy na pewno chcesz zamknąć aplikację?</string>
+    <string name="btn_exit">Zakończ</string>
 </resources>

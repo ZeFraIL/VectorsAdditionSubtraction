@@ -10,6 +10,9 @@
 ### `onViewCreated(View, Bundle)`
 - **Opis**: podpina przyciski **Rozpocznij** (`action_start_to_drawing`) i **Tryb treningu** (`action_start_to_practice`) oraz uruchamia 7-sekundowy `CountDownTimer` automatycznie przechodzący do `DrawingFragment`.
 
+### `cancelAutoStart()`
+- **Opis**: anuluje licznik automatycznego startu i ukrywa etykietę odliczania (wywoływana przez `MainActivity` po otwarciu menu lub okna wyjścia).
+
 ### `navigateTo(int)`
 - **Opis**: anuluje licznik odliczania i bezpiecznie nawiguje do wybranego celu, jeśli fragment jest podłączony.
 

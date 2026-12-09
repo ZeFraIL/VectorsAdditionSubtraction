@@ -44,8 +44,21 @@ public class StartFragment extends Fragment {
         }.start();
     }
 
+    public void cancelAutoStart() {
+        if (timer != null) {
+            timer.cancel();
+            timer = null;
+        }
+        if (tvTimer != null) {
+            tvTimer.setVisibility(View.INVISIBLE);
+        }
+    }
+
     private void navigateTo(int actionId) {
-        if (timer != null) timer.cancel();
+        if (timer != null) {
+            timer.cancel();
+            timer = null;
+        }
         if (isAdded()) {
             Navigation.findNavController(requireView()).navigate(actionId);
         }

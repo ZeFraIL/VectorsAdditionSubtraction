@@ -10,6 +10,9 @@
 ### `onViewCreated(View, Bundle)`
 - **Description**: Binds **Start Now** (`action_start_to_drawing`) and **Practice Mode** (`action_start_to_practice`) buttons and starts the 7-second `CountDownTimer` that auto-navigates to `DrawingFragment`.
 
+### `cancelAutoStart()`
+- **Description**: Cancels the auto-start timer and hides the countdown pill (invoked by `MainActivity` when the user opens the toolbar menu or exit dialog).
+
 ### `navigateTo(int)`
 - **Description**: Cancels the countdown timer and safely navigates to the selected destination if the fragment is attached.
 

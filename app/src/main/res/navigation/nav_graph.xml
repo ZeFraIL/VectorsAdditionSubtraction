@@ -8,7 +8,7 @@
     <fragment
         android:id="@+id/startFragment"
         android:name="zeev.fraiman.vectorsadditionsubtraction.StartFragment"
-        android:label="Start"
+        android:label="@string/app_name"
         tools:layout="@layout/fragment_start">
         <action
             android:id="@+id/action_start_to_drawing"
@@ -21,7 +21,7 @@
     <fragment
         android:id="@+id/drawingFragment"
         android:name="zeev.fraiman.vectorsadditionsubtraction.DrawingFragment"
-        android:label="Drawing"
+        android:label="@string/menu_drawing"
         tools:layout="@layout/fragment_drawing">
         <action
             android:id="@+id/action_drawing_to_addition"
@@ -31,7 +31,7 @@
     <fragment
         android:id="@+id/additionFragment"
         android:name="zeev.fraiman.vectorsadditionsubtraction.AdditionFragment"
-        android:label="Addition"
+        android:label="@string/title_vector_addition"
         tools:layout="@layout/fragment_addition">
         <action
             android:id="@+id/action_addition_to_subtraction"
@@ -41,7 +41,7 @@
     <fragment
         android:id="@+id/subtractionFragment"
         android:name="zeev.fraiman.vectorsadditionsubtraction.SubtractionFragment"
-        android:label="Subtraction"
+        android:label="@string/title_vector_subtraction"
         tools:layout="@layout/fragment_subtraction">
         <action
             android:id="@+id/action_subtraction_to_summary"
@@ -51,7 +51,7 @@
     <fragment
         android:id="@+id/summaryFragment"
         android:name="zeev.fraiman.vectorsadditionsubtraction.SummaryFragment"
-        android:label="Summary"
+        android:label="@string/title_summary_overview"
         tools:layout="@layout/fragment_summary">
         <action
             android:id="@+id/action_summary_to_history"
@@ -66,7 +66,7 @@
     <fragment
         android:id="@+id/historyFragment"
         android:name="zeev.fraiman.vectorsadditionsubtraction.HistoryFragment"
-        android:label="History"
+        android:label="@string/title_saved_calculations"
         tools:layout="@layout/fragment_history">
         <action
             android:id="@+id/action_history_to_summary"
@@ -76,7 +76,7 @@
     <fragment
         android:id="@+id/practiceFragment"
         android:name="zeev.fraiman.vectorsadditionsubtraction.PracticeFragment"
-        android:label="Practice"
+        android:label="@string/title_practice_mode"
         tools:layout="@layout/fragment_practice" />
 
 </navigation>

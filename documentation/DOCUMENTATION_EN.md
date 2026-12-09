@@ -23,6 +23,8 @@
    * Accessible from `StartFragment` with 3 difficulty levels (**Easy**, **Medium**, **Hard**, including reverse subtraction `v₂ − v₁`).
    * Two-way synchronized answering: draw your answer vector directly on the grid or type `(x, y)` coordinates.
    * Includes visual **dashed construction hints**, immediate visual comparison of expected vs. user vector, live score, and persistent **Best Streak** saved in `SharedPreferences`.
+9. **Top Navigation Toolbar & Global Menu**:
+   * Compact `MaterialToolbar` in `MainActivity` synced with `NavController` (localized titles + Back button) and a grouped overflow menu (`menu_main.xml`) offering quick navigation to **Draw Vectors**, **Practice Mode**, and **History**, a single-choice **Interface Language** submenu (switching locale live while preserving navigation state via `FragmentContainerView`), and **Exit** with confirmation dialog (`finishAffinity()`).
 
 ## Technical Architecture
 * **Language**: Java 11 (pure Java, XML Views, Material 3).

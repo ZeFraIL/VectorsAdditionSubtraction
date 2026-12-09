@@ -127,4 +127,14 @@
     <string name="practice_feedback_wrong">תשובתך: (%1$.1f, %2$.1f) • נכון: (%3$d, %4$d)</string>
     <string name="err_no_answer_yet">תחילה צייר וקטור או הזן קואורדינטות</string>
     <string name="hint_construction_shown">רמז: עקוב אחר קווי הבנייה המקווקווים!</string>
+
+    <!-- Main Menu & Exit Dialog -->
+    <string name="menu_drawing">ציור וקטורים</string>
+    <string name="menu_practice">מצב תרגול</string>
+    <string name="menu_history">היסטוריה</string>
+    <string name="menu_language">שפת ממשק</string>
+    <string name="menu_exit">יציאה</string>
+    <string name="dialog_exit_title">לצאת מהאפליקציה?</string>
+    <string name="dialog_exit_message">האם אתה בטוח שברצונך לסגור את האפליקציה?</string>
+    <string name="btn_exit">יציאה</string>
 </resources>

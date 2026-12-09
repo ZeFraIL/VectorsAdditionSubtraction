@@ -23,6 +23,8 @@
    * Přístupný ze `StartFragment` se 3 úrovněmi obtížnosti (**Snadná**, **Střední**, **Těžká**, včetně obráceného odčítání `v₂ − v₁`).
    * Obousměrná synchronizace odpovědi: nakreslete vektor odpovědi přímo na mřížce nebo napište souřadnice `(x, y)`.
    * Obsahuje vizuální **čárkované konstrukční nápovědy**, okamžité vizuální porovnání očekávaného a uživatelského vektoru, živé skóre a trvale uloženou **nejlepší sérii (Best Streak)** v `SharedPreferences`.
+9. **Horní navigační lišta a hlavní menu**:
+   * Kompaktní `MaterialToolbar` v `MainActivity` synchronizovaný s `NavController` (lokalizované názvy a tlačítko zpět) a rozdělené menu (`menu_main.xml`) pro rychlý přechod na **Kreslení vektorů**, **Procvičování** a **Historii**, podmenu s jednou volbou pro přepínání **Jazyka rozhraní** za běhu (se zachováním navigačního zásobníku přes `FragmentContainerView`) a **Ukončit aplikaci** s potvrzovacím dialogem (`finishAffinity()`).
 
 ## Technická architektura
 * **Jazyk**: Java 11 (čistá Java, XML Views, Material 3).

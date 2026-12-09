@@ -135,4 +135,14 @@
     <string name="practice_feedback_wrong">Your answer: (%1$.1f, %2$.1f) • Expected: (%3$d, %4$d)</string>
     <string name="err_no_answer_yet">Draw a vector or type coordinates first</string>
     <string name="hint_construction_shown">Hint: follow the dashed construction lines!</string>
+
+    <!-- Main Menu & Exit Dialog -->
+    <string name="menu_drawing">Draw Vectors</string>
+    <string name="menu_practice">Practice Mode</string>
+    <string name="menu_history">History</string>
+    <string name="menu_language">Interface Language</string>
+    <string name="menu_exit">Exit</string>
+    <string name="dialog_exit_title">Exit Vector Master?</string>
+    <string name="dialog_exit_message">Are you sure you want to close the application?</string>
+    <string name="btn_exit">Exit</string>
 </resources>

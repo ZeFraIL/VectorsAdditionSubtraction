@@ -10,6 +10,9 @@
 ### `onViewCreated(View, Bundle)`
 - **الوصف**: ربط زري **ابدأ الآن** (`action_start_to_drawing`) و**وضع التدريب** (`action_start_to_practice`) وبدء `CountDownTimer` لمدة 7 ثوانٍ ينتقل تلقائياً إلى `DrawingFragment`.
 
+### `cancelAutoStart()`
+- **الوصف**: إلغاء مؤقت البدء التلقائي وإخفاء شارة العد التنازلي (تُستدعى من `MainActivity` عند فتح قائمة شريط الأدوات أو حوار الخروج).
+
 ### `navigateTo(int)`
 - **الوصف**: إلغاء مؤقت العد التنازلي والانتقال بأمان إلى الوجهة المحددة طالما كان الـ Fragment متصلاً.
 

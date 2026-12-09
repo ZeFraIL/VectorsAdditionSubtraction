@@ -127,4 +127,14 @@
     <string name="practice_feedback_wrong">Vaše odp.: (%1$.1f, %2$.1f) • Správně: (%3$d, %4$d)</string>
     <string name="err_no_answer_yet">Nejprve nakreslete vektor nebo zadejte souřadnice</string>
     <string name="hint_construction_shown">Nápověda: podívejte se na přerušované čáry konstrukce!</string>
+
+    <!-- Main Menu & Exit Dialog -->
+    <string name="menu_drawing">Kreslení vektorů</string>
+    <string name="menu_practice">Procvičování</string>
+    <string name="menu_history">Historie</string>
+    <string name="menu_language">Jazyk rozhraní</string>
+    <string name="menu_exit">Ukončit aplikaci</string>
+    <string name="dialog_exit_title">Ukončit aplikaci?</string>
+    <string name="dialog_exit_message">Opravdu chcete aplikaci zavřít?</string>
+    <string name="btn_exit">Ukončit</string>
 </resources>

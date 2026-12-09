@@ -127,4 +127,14 @@
     <string name="practice_feedback_wrong">Ваша відповідь: (%1$.1f, %2$.1f) • Правильно: (%3$d, %4$d)</string>
     <string name="err_no_answer_yet">Спочатку намалюйте вектор або введіть координати</string>
     <string name="hint_construction_shown">Підказка: подивіться на пунктирну побудову!</string>
+
+    <!-- Main Menu & Exit Dialog -->
+    <string name="menu_drawing">Малювання векторів</string>
+    <string name="menu_practice">Тренажер</string>
+    <string name="menu_history">Історія</string>
+    <string name="menu_language">Мова інтерфейсу</string>
+    <string name="menu_exit">Завершення роботи</string>
+    <string name="dialog_exit_title">Завершити роботу?</string>
+    <string name="dialog_exit_message">Ви впевнені, що хочете закрити застосунок?</string>
+    <string name="btn_exit">Вийти</string>
 </resources>
